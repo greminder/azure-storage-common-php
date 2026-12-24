@@ -88,14 +88,14 @@ class ServiceOptions
     /**
      * Initialize the properties to default value.
      */
-    public function __construct(ServiceOptions $options = null)
+    public function __construct(?ServiceOptions $options = null)
     {
         if ($options == null) {
             $this->setNumberOfConcurrency(Resources::NUMBER_OF_CONCURRENCY);
             $this->setLocationMode(LocationMode::PRIMARY_ONLY);
             $this->setIsStreaming(false);
             $this->setDecodeContent(false);
-            $this->middlewares = array();
+            $this->middlewares = [];
             $this->middlewareStack = null;
         } else {
             $this->setNumberOfConcurrency($options->getNumberOfConcurrency());
@@ -113,7 +113,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function pushMiddleware($middleware)
+    public function pushMiddleware($middleware): void
     {
         self::validateIsMiddleware($middleware);
         $this->middlewares[] = $middleware;
@@ -136,7 +136,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setMiddlewares(array $middlewares)
+    public function setMiddlewares(array $middlewares): void
     {
         foreach ($middlewares as $middleware) {
             self::validateIsMiddleware($middleware);
@@ -161,7 +161,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setMiddlewareStack(MiddlewareStack $middlewareStack)
+    public function setMiddlewareStack(MiddlewareStack $middlewareStack): void
     {
         $this->middlewareStack = $middlewareStack;
     }
@@ -183,7 +183,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setNumberOfConcurrency($numberOfConcurrency)
+    public function setNumberOfConcurrency($numberOfConcurrency): void
     {
         $this->numberOfConcurrency = $numberOfConcurrency;
     }
@@ -205,7 +205,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setIsStreaming($isStreaming)
+    public function setIsStreaming($isStreaming): void
     {
         $this->isStreaming = $isStreaming;
     }
@@ -227,7 +227,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setLocationMode($locationMode)
+    public function setLocationMode($locationMode): void
     {
         $this->locationMode = $locationMode;
     }
@@ -249,7 +249,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setDecodeContent($decodeContent)
+    public function setDecodeContent($decodeContent): void
     {
         $this->decodeContent = $decodeContent;
     }
@@ -271,7 +271,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setTimeout($timeout)
+    public function setTimeout($timeout): void
     {
         $this->timeout = $timeout;
     }
@@ -285,7 +285,7 @@ class ServiceOptions
      */
     public function generateRequestOptions(array $options)
     {
-        $result = array();
+        $result = [];
 
         return $result;
     }
@@ -297,7 +297,7 @@ class ServiceOptions
      *
      * @return void
      */
-    private static function validateIsMiddleware($middleware)
+    private static function validateIsMiddleware($middleware): void
     {
         if (!(is_callable($middleware) || $middleware instanceof IMiddleware)) {
             Validate::isTrue(

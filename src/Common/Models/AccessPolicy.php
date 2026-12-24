@@ -61,12 +61,12 @@ abstract class AccessPolicy
     {
         Validate::canCastAsString($resourceType, 'resourceType');
         Validate::isTrue(
-            $resourceType == Resources::RESOURCE_TYPE_BLOB      ||
-            $resourceType == Resources::RESOURCE_TYPE_CONTAINER ||
-            $resourceType == Resources::RESOURCE_TYPE_QUEUE     ||
-            $resourceType == Resources::RESOURCE_TYPE_TABLE     ||
-            $resourceType == Resources::RESOURCE_TYPE_FILE      ||
-            $resourceType == Resources::RESOURCE_TYPE_SHARE,
+            $resourceType == Resources::RESOURCE_TYPE_BLOB
+            || $resourceType == Resources::RESOURCE_TYPE_CONTAINER
+            || $resourceType == Resources::RESOURCE_TYPE_QUEUE
+            || $resourceType == Resources::RESOURCE_TYPE_TABLE
+            || $resourceType == Resources::RESOURCE_TYPE_FILE
+            || $resourceType == Resources::RESOURCE_TYPE_SHARE,
             Resources::ERROR_RESOURCE_TYPE_NOT_SUPPORTED
         );
 
@@ -90,7 +90,7 @@ abstract class AccessPolicy
      *
      * @return void
      */
-    public function setStart(\DateTime $start = null)
+    public function setStart(?\DateTime $start = null): void
     {
         if ($start != null) {
             Validate::isDate($start);
@@ -115,7 +115,7 @@ abstract class AccessPolicy
      *
      * @return void
      */
-    public function setExpiry($expiry)
+    public function setExpiry($expiry): void
     {
         Validate::isDate($expiry);
         $this->expiry = $expiry;
@@ -140,7 +140,7 @@ abstract class AccessPolicy
      *
      * @return void
      */
-    public function setPermission($permission)
+    public function setPermission($permission): void
     {
         $this->permission = $this->validatePermission($permission);
     }
@@ -169,7 +169,7 @@ abstract class AccessPolicy
         $validPermissions = static::getResourceValidPermissions();
         $result = '';
         foreach ($validPermissions as $validPermission) {
-            if (strpos($permission, $validPermission) !== false) {
+            if (str_contains($permission, $validPermission)) {
                 //append the valid permission to result.
                 $result .= $validPermission;
                 //remove all the character that represents the permission.
@@ -203,14 +203,14 @@ abstract class AccessPolicy
      */
     public function toArray()
     {
-        $array = array();
+        $array = [];
 
         if ($this->getStart() != null) {
-            $array[Resources::XTAG_SIGNED_START] =
-                Utilities::convertToEdmDateTime($this->getStart());
+            $array[Resources::XTAG_SIGNED_START]
+                = Utilities::convertToEdmDateTime($this->getStart());
         }
-        $array[Resources::XTAG_SIGNED_EXPIRY]     =
-            Utilities::convertToEdmDateTime($this->getExpiry());
+        $array[Resources::XTAG_SIGNED_EXPIRY]
+            = Utilities::convertToEdmDateTime($this->getExpiry());
         $array[Resources::XTAG_SIGNED_PERMISSION] = $this->getPermission();
 
         return $array;

@@ -47,7 +47,7 @@ class SignedIdentifier
      * @param string            $id           The id of this signed identifier.
      * @param AccessPolicy|null $accessPolicy The access policy.
      */
-    public function __construct($id = '', AccessPolicy $accessPolicy = null)
+    public function __construct($id = '', ?AccessPolicy $accessPolicy = null)
     {
         $this->setId($id);
         $this->setAccessPolicy($accessPolicy);
@@ -70,7 +70,7 @@ class SignedIdentifier
      *
      * @return void
      */
-    public function setId($id)
+    public function setId($id): void
     {
         $this->id = $id;
     }
@@ -92,7 +92,7 @@ class SignedIdentifier
      *
      * @return void
      */
-    public function setAccessPolicy(AccessPolicy $accessPolicy = null)
+    public function setAccessPolicy(?AccessPolicy $accessPolicy = null): void
     {
         $this->accessPolicy = $accessPolicy;
     }
@@ -106,11 +106,11 @@ class SignedIdentifier
      */
     public function toArray()
     {
-        $array = array();
-        $accessPolicyArray = array();
+        $array = [];
+        $accessPolicyArray = [];
         $accessPolicyArray[Resources::XTAG_SIGNED_ID] = $this->getId();
-        $accessPolicyArray[Resources::XTAG_ACCESS_POLICY] =
-            $this->getAccessPolicy()->toArray();
+        $accessPolicyArray[Resources::XTAG_ACCESS_POLICY]
+            = $this->getAccessPolicy()->toArray();
         $array[Resources::XTAG_SIGNED_IDENTIFIER] = $accessPolicyArray;
 
         return $array;

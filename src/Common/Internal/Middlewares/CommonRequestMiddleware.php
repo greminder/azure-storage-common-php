@@ -60,10 +60,10 @@ class CommonRequestMiddleware extends MiddlewareBase
      * @param array       $headers              The headers to be added.
      */
     public function __construct(
-        IAuthScheme $authenticationScheme = null,
+        ?IAuthScheme $authenticationScheme,
         $storageAPIVersion,
         $serviceSDKVersion,
-        array $headers = array()
+        array $headers = []
     ) {
         $this->authenticationScheme = $authenticationScheme;
         $this->msVersion            = $storageAPIVersion;
@@ -110,8 +110,8 @@ class CommonRequestMiddleware extends MiddlewareBase
             $result = $result->withHeader(Resources::X_MS_CLIENT_REQUEST_ID, \uniqid());
         }
         //Sign the request if authentication scheme is not null.
-        $request = $this->authenticationScheme == null ?
-            $request : $this->authenticationScheme->signRequest($result);
+        $request = $this->authenticationScheme == null
+            ? $request : $this->authenticationScheme->signRequest($result);
         return $request;
     }
 
@@ -125,8 +125,8 @@ class CommonRequestMiddleware extends MiddlewareBase
     private static function getUserAgent($serviceSDKVersion)
     {
         // e.g. User-Agent: Azure-Storage/1.0.1-1.1.1 (PHP 5.5.32)/WINNT
-        return 'Azure-Storage/' . $serviceSDKVersion . '-' .
-            Resources::COMMON_SDK_VERSION .
-            ' (PHP ' . PHP_VERSION . ')' . '/' . php_uname("s");
+        return 'Azure-Storage/' . $serviceSDKVersion . '-'
+            . Resources::COMMON_SDK_VERSION
+            . ' (PHP ' . PHP_VERSION . ')' . '/' . php_uname("s");
     }
 }

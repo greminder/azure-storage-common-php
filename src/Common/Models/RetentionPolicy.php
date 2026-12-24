@@ -50,7 +50,7 @@ class RetentionPolicy
      *
      * @return MicrosoftAzure\Storage\Common\Models\RetentionPolicy
      */
-    public static function create(array $parsedResponse = null)
+    public static function create(?array $parsedResponse = null)
     {
         $result = new RetentionPolicy();
         $result->setEnabled(Utilities::toBoolean($parsedResponse['Enabled']));
@@ -78,7 +78,7 @@ class RetentionPolicy
      *
      * @return void
      */
-    public function setEnabled($enabled)
+    public function setEnabled($enabled): void
     {
         $this->_enabled = $enabled;
     }
@@ -100,7 +100,7 @@ class RetentionPolicy
      *
      * @return void
      */
-    public function setDays($days)
+    public function setDays($days): void
     {
         $this->_days = $days;
     }
@@ -114,7 +114,7 @@ class RetentionPolicy
      */
     public function toArray()
     {
-        $array = array('Enabled' => Utilities::booleanToString($this->_enabled));
+        $array = ['Enabled' => Utilities::booleanToString($this->_enabled)];
         if (isset($this->_days)) {
             $array['Days'] = strval($this->_days);
         }

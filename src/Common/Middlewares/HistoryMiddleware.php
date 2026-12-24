@@ -52,7 +52,7 @@ class HistoryMiddleware extends MiddlewareBase
     private $path;
     private $count;
 
-    const TITLE_LENGTH = 120;
+    public const TITLE_LENGTH = 120;
 
     /**
      * Gets the saved paried history.
@@ -75,7 +75,7 @@ class HistoryMiddleware extends MiddlewareBase
      */
     public function __construct($path = '')
     {
-        $this->history = array();
+        $this->history = [];
         $this->path = $path;
         $this->count = 0;
     }
@@ -85,16 +85,16 @@ class HistoryMiddleware extends MiddlewareBase
      *
      * @param array $entry the entry to be added.
      */
-    public function addHistory(array $entry)
+    public function addHistory(array $entry): void
     {
         if ($this->path !== '') {
             $this->appendNewEntryToPath($entry);
         } else {
             Validate::isTrue(
-                array_key_exists('request', $entry) &&
-                array_key_exists('options', $entry) &&
-                (array_key_exists('response', $entry) ||
-                array_key_exists('reason', $entry)),
+                array_key_exists('request', $entry)
+                && array_key_exists('options', $entry)
+                && (array_key_exists('response', $entry)
+                || array_key_exists('reason', $entry)),
                 'Given history entry not in correct format'
             );
             $this->history[] = $entry;
@@ -107,9 +107,9 @@ class HistoryMiddleware extends MiddlewareBase
      *
      * @return void
      */
-    public function clearHistory()
+    public function clearHistory(): void
     {
-        $this->history = array();
+        $this->history = [];
         $this->count = 0;
     }
 
@@ -133,7 +133,7 @@ class HistoryMiddleware extends MiddlewareBase
             $reflection->addHistory([
                 'request'  => $request,
                 'response' => $response,
-                'options'  => $options
+                'options'  => $options,
             ]);
             return $response;
         };
@@ -159,7 +159,7 @@ class HistoryMiddleware extends MiddlewareBase
             $reflection->addHistory([
                 'request' => $request,
                 'reason'  => $reason,
-                'options' => $options
+                'options' => $options,
             ]);
             return new RejectedPromise($reason);
         };
@@ -172,7 +172,7 @@ class HistoryMiddleware extends MiddlewareBase
      *
      * @return void
      */
-    private function appendNewEntryToPath(array $entry)
+    private function appendNewEntryToPath(array $entry): void
     {
         $entryNoString = "Entry " . $this->count;
         $delimiter = str_pad(
@@ -184,7 +184,7 @@ class HistoryMiddleware extends MiddlewareBase
         $entryString = $delimiter;
         $entryString .= sprintf(
             "Time: %s\n",
-            (new \DateTime("now", new \DateTimeZone('UTC')))->format('Y-m-d H:i:s')
+            new \DateTime("now", new \DateTimeZone('UTC'))->format('Y-m-d H:i:s')
         );
         $entryString .= MessageSerializer::objectSerialize($entry['request']);
         if (array_key_exists('reason', $entry)) {

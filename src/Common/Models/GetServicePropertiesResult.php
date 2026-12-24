@@ -71,7 +71,7 @@ class GetServicePropertiesResult
      *
      * @return void
      */
-    protected function setValue($serviceProperties)
+    protected function setValue($serviceProperties): void
     {
         $this->_serviceProperties = clone $serviceProperties;
     }

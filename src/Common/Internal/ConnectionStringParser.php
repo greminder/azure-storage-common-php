@@ -39,10 +39,10 @@ namespace MicrosoftAzure\Storage\Common\Internal;
  */
 class ConnectionStringParser
 {
-    const EXPECT_KEY        = 'ExpectKey';
-    const EXPECT_ASSIGNMENT = 'ExpectAssignment';
-    const EXPECT_VALUE      = 'ExpectValue';
-    const EXPECT_SEPARATOR  = 'ExpectSeparator';
+    public const EXPECT_KEY        = 'ExpectKey';
+    public const EXPECT_ASSIGNMENT = 'ExpectAssignment';
+    public const EXPECT_VALUE      = 'ExpectValue';
+    public const EXPECT_SEPARATOR  = 'ExpectSeparator';
 
     private $_argumentName;
     private $_value;
@@ -95,7 +95,7 @@ class ConnectionStringParser
     {
         $key                    = null;
         $value                  = null;
-        $connectionStringValues = array();
+        $connectionStringValues = [];
 
         while (true) {
             $this->_skipWhiteSpaces();
@@ -121,8 +121,8 @@ class ConnectionStringParser
 
                 case ConnectionStringParser::EXPECT_VALUE:
                     $value                        = $this->_extractValue();
-                    $this->_state                 =
-                    ConnectionStringParser::EXPECT_SEPARATOR;
+                    $this->_state
+                    = ConnectionStringParser::EXPECT_SEPARATOR;
                     $connectionStringValues[$key] = $value;
                     $key                          = null;
                     $value                        = null;
@@ -188,7 +188,7 @@ class ConnectionStringParser
      *
      * @return void
      */
-    private function _skipWhiteSpaces()
+    private function _skipWhiteSpaces(): void
     {
         while ($this->_pos < strlen($this->_value)
               &&  ctype_space($this->_value[$this->_pos])
@@ -319,7 +319,7 @@ class ConnectionStringParser
      *
      * @throws \RuntimeException
      */
-    private function _skipOperator($operatorChar)
+    private function _skipOperator($operatorChar): void
     {
         if ($this->_value[$this->_pos] != $operatorChar) {
             // Character was expected.

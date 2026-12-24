@@ -85,7 +85,7 @@ class ServiceRestProxy extends RestProxy
         $this->accountName     = $accountName;
         $this->psrPrimaryUri   = new Uri($primaryUri);
         $this->psrSecondaryUri = new Uri($secondaryUri);
-        $this->options         = array_merge(array('http' => array()), $options);
+        $this->options         = array_merge(['http' => []], $options);
         $this->client          = self::createClient($this->options['http']);
     }
 
@@ -115,20 +115,20 @@ class ServiceRestProxy extends RestProxy
         return (new \GuzzleHttp\Client(
             array_merge(
                 $options,
-                array(
-                    "defaults" => array(
+                [
+                    "defaults" => [
                         "allow_redirects" => true,
                         "exceptions" => true,
                         "decode_content" => true,
                         "config" => [
                             "curl" => [
-                                CURLOPT_SSLVERSION => CURL_SSLVERSION_TLSv1_2
-                            ]
-                        ]
-                    ),
+                                CURLOPT_SSLVERSION => CURL_SSLVERSION_TLSv1_2,
+                            ],
+                        ],
+                    ],
                     'cookies' => true,
                     'verify' => $verify,
-                )
+                ]
             )
         ));
     }
@@ -165,7 +165,7 @@ class ServiceRestProxy extends RestProxy
 
         //Push all the middlewares specified in the $serviceOptions to the
         //handlerstack.
-        if ($serviceOptions->getMiddlewares() != array()) {
+        if ($serviceOptions->getMiddlewares() != []) {
             foreach ($serviceOptions->getMiddlewares() as $middleware) {
                 $stack->push($middleware);
             }
@@ -235,18 +235,18 @@ class ServiceRestProxy extends RestProxy
 
         $eachPromise = new EachPromise($promises, [
             'concurrency' => $options->getNumberOfConcurrency(),
-            'fulfilled' => function ($response, $index) use ($statusCode) {
+            'fulfilled' => function ($response, $index) use ($statusCode): void {
                 //the promise is fulfilled, evaluate the response
                 self::throwIfError(
                     $response,
                     $statusCode
                 );
             },
-            'rejected' => function ($reason, $index) {
+            'rejected' => function ($reason, $index): void {
                 //Still rejected even if the retry logic has been applied.
                 //Throwing exception.
                 throw $reason;
-            }
+            },
         ]);
 
         return $eachPromise->promise();
@@ -274,8 +274,8 @@ class ServiceRestProxy extends RestProxy
         $locationMode,
         $body = Resources::EMPTY_STRING
     ) {
-        if ($locationMode == LocationMode::SECONDARY_ONLY ||
-            $locationMode == LocationMode::SECONDARY_THEN_PRIMARY) {
+        if ($locationMode == LocationMode::SECONDARY_ONLY
+            || $locationMode == LocationMode::SECONDARY_THEN_PRIMARY) {
             $uri = $this->psrSecondaryUri;
         } else {
             $uri = $this->psrPrimaryUri;
@@ -349,7 +349,7 @@ class ServiceRestProxy extends RestProxy
         $path,
         $expected = Resources::STATUS_OK,
         $body = Resources::EMPTY_STRING,
-        ServiceOptions $serviceOptions = null
+        ?ServiceOptions $serviceOptions = null
     ) {
         if ($serviceOptions == null) {
             $serviceOptions = new ServiceOptions();
@@ -374,14 +374,12 @@ class ServiceRestProxy extends RestProxy
 
         $middlewareStack = $this->createMiddlewareStack($serviceOptions);
 
-        $sendAsync = function ($request, $options) use ($client) {
-            return $client->sendAsync($request, $options);
-        };
+        $sendAsync = fn($request, $options) => $client->sendAsync($request, $options);
 
         $handler = $middlewareStack->apply($sendAsync);
 
-        $requestOptions =
-            $this->generateRequestOptions($serviceOptions, $handler);
+        $requestOptions
+            = $this->generateRequestOptions($serviceOptions, $handler);
 
         if ($request->getMethod() == 'HEAD') {
             $requestOptions[Resources::ROS_DECODE_CONTENT] = false;
@@ -401,9 +399,7 @@ class ServiceRestProxy extends RestProxy
                     $requestOptions[Resources::ROS_LOCATION_MODE]
                 );
             },
-            function ($reason) use ($expected) {
-                return $this->onRejected($reason, $expected);
-            }
+            fn($reason) => $this->onRejected($reason, $expected)
         );
     }
 
@@ -448,7 +444,7 @@ class ServiceRestProxy extends RestProxy
         ServiceOptions $serviceOptions,
         callable $handler
     ) {
-        $result = array();
+        $result = [];
         $result[Resources::ROS_LOCATION_MODE]  = $serviceOptions->getLocationMode();
         $result[Resources::ROS_STREAM]         = $serviceOptions->getIsStreaming();
         $result[Resources::ROS_DECODE_CONTENT] = $serviceOptions->getDecodeContent();
@@ -501,9 +497,9 @@ class ServiceRestProxy extends RestProxy
      *
      * @throws ServiceException
      */
-    public static function throwIfError(ResponseInterface $response, $expected)
+    public static function throwIfError(ResponseInterface $response, $expected): void
     {
-        $expectedStatusCodes = is_array($expected) ? $expected : array($expected);
+        $expectedStatusCodes = is_array($expected) ? $expected : [$expected];
 
         if (!in_array($response->getStatusCode(), $expectedStatusCodes)) {
             throw new ServiceException($response);
@@ -560,7 +556,7 @@ class ServiceRestProxy extends RestProxy
      *
      * @return array
      */
-    protected function addMetadataHeaders(array $headers, array $metadata = null)
+    protected function addMetadataHeaders(array $headers, ?array $metadata = null)
     {
         Utilities::validateMetadata($metadata);
 
@@ -577,15 +573,15 @@ class ServiceRestProxy extends RestProxy
      *
      * @return array
      */
-    public function generateMetadataHeaders(array $metadata = null)
+    public function generateMetadataHeaders(?array $metadata = null)
     {
-        $metadataHeaders = array();
+        $metadataHeaders = [];
 
         if (is_array($metadata) && !is_null($metadata)) {
             foreach ($metadata as $key => $value) {
                 $headerName = Resources::X_MS_META_HEADER_PREFIX;
-                if (strpos($value, "\r") !== false
-                    || strpos($value, "\n") !== false
+                if (str_contains($value, "\r")
+                    || str_contains($value, "\n")
                 ) {
                     throw new \InvalidArgumentException(Resources::INVALID_META_MSG);
                 }
@@ -646,8 +642,8 @@ class ServiceRestProxy extends RestProxy
                 Resources::X_MS_CONTINUATION_LOCATION_MODE,
                 LocationMode::SECONDARY_ONLY
             );
-        } elseif ($locationMode == LocationMode::SECONDARY_ONLY  ||
-                  $locationMode == LocationMode::PRIMARY_ONLY) {
+        } elseif ($locationMode == LocationMode::SECONDARY_ONLY
+                  || $locationMode == LocationMode::PRIMARY_ONLY) {
             $response = $response->withHeader(
                 Resources::X_MS_CONTINUATION_LOCATION_MODE,
                 $locationMode

@@ -61,7 +61,7 @@ trait MetadataTrait
      *
      * @return void
      */
-    protected function setLastModified(\DateTime $lastModified)
+    protected function setLastModified(\DateTime $lastModified): void
     {
         $this->lastModified = $lastModified;
     }
@@ -84,7 +84,7 @@ trait MetadataTrait
      *
      * @return void
      */
-    protected function setETag($etag)
+    protected function setETag($etag): void
     {
         $this->etag = $etag;
     }
@@ -107,7 +107,7 @@ trait MetadataTrait
      *
      * @return void
      */
-    protected function setMetadata(array $metadata)
+    protected function setMetadata(array $metadata): void
     {
         $this->metadata = $metadata;
     }

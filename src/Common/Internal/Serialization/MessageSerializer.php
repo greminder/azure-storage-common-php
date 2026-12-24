@@ -66,11 +66,11 @@ class MessageSerializer
         Validate::methodExists($targetObject, 'getProtocolVersion', 'targetObject');
 
         // Serialize according to the implemented method.
-        if (method_exists($targetObject, 'getUri') &&
-            method_exists($targetObject, 'getMethod')) {
+        if (method_exists($targetObject, 'getUri')
+            && method_exists($targetObject, 'getMethod')) {
             return self::serializeRequest($targetObject);
-        } elseif (method_exists($targetObject, 'getStatusCode') &&
-                   method_exists($targetObject, 'getReasonPhrase')) {
+        } elseif (method_exists($targetObject, 'getStatusCode')
+                   && method_exists($targetObject, 'getReasonPhrase')) {
             return self::serializeResponse($targetObject);
         } else {
             throw new \InvalidArgumentException(

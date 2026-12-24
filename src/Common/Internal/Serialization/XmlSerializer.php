@@ -41,9 +41,9 @@ use MicrosoftAzure\Storage\Common\Internal\Validate;
  */
 class XmlSerializer implements ISerializer
 {
-    const STANDALONE  = 'standalone';
-    const ROOT_NAME   = 'rootName';
-    const DEFAULT_TAG = 'defaultTag';
+    public const STANDALONE  = 'standalone';
+    public const ROOT_NAME   = 'rootName';
+    public const DEFAULT_TAG = 'defaultTag';
 
     /**
      * Converts a SimpleXML object to an Array recursively
@@ -54,7 +54,7 @@ class XmlSerializer implements ISerializer
      *
      * @return array
      */
-    private function sxml2arr($sxml, array $arr = null)
+    private function sxml2arr($sxml, ?array $arr = null)
     {
         foreach ((array) $sxml as $key => $value) {
             if (is_object($value) || (is_array($value))) {
@@ -77,7 +77,7 @@ class XmlSerializer implements ISerializer
      *
      * @return void
      */
-    private function arr2xml(\XMLWriter $xmlw, array $data, $defaultTag = null)
+    private function arr2xml(\XMLWriter $xmlw, array $data, $defaultTag = null): void
     {
         foreach ($data as $key => $value) {
             if ($key === Resources::XTAG_ATTRIBUTES) {
@@ -157,7 +157,7 @@ class XmlSerializer implements ISerializer
         }
 
         foreach ($methodArray as $method) {
-            if ((strpos($method->name, 'get') === 0)
+            if ((str_starts_with($method->name, 'get'))
                 && $method->isPublic()
                 && ($method->name != 'getAttributes')
             ) {
@@ -190,7 +190,7 @@ class XmlSerializer implements ISerializer
      *
      * @return string
      */
-    public function serialize(array $array, array $properties = null)
+    public function serialize(array $array, ?array $properties = null)
     {
         $xmlVersion   = '1.0';
         $xmlEncoding  = 'UTF-8';

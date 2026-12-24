@@ -54,7 +54,7 @@ class MarkerContinuationToken extends ContinuationToken
      *
      * @param string $nextMarker the next marker to be set.
      */
-    public function setNextMarker($nextMarker)
+    public function setNextMarker($nextMarker): void
     {
         Validate::canCastAsString($nextMarker, 'nextMarker');
         $this->nextMarker = $nextMarker;

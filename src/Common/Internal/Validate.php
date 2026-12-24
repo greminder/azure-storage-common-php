@@ -49,10 +49,10 @@ class Validate
      *
      * @return void
      */
-    public static function isArray($var, $name)
+    public static function isArray($var, $name): void
     {
         if (!is_array($var)) {
-            throw new InvalidArgumentTypeException(gettype(array()), $name);
+            throw new InvalidArgumentTypeException(gettype([]), $name);
         }
     }
 
@@ -66,10 +66,10 @@ class Validate
      *
      * @return void
      */
-    public static function canCastAsString($var, $name)
+    public static function canCastAsString($var, $name): void
     {
         try {
-            (string)$var;
+            (string) $var;
         } catch (\Exception $e) {
             throw new InvalidArgumentTypeException(gettype(''), $name);
         }
@@ -84,9 +84,9 @@ class Validate
      *
      * @return void
      */
-    public static function isBoolean($var)
+    public static function isBoolean($var): void
     {
-        (bool)$var;
+        (bool) $var;
     }
 
     /**
@@ -99,7 +99,7 @@ class Validate
      *
      * @return void
      */
-    public static function notNullOrEmpty($var, $name)
+    public static function notNullOrEmpty($var, $name): void
     {
         if (is_null($var) || (empty($var) && $var != '0')) {
             throw new \InvalidArgumentException(
@@ -118,7 +118,7 @@ class Validate
      *
      * @return void
      */
-    public static function isDouble($var, $name)
+    public static function isDouble($var, $name): void
     {
         if (!is_numeric($var)) {
             throw new InvalidArgumentTypeException('double', $name);
@@ -135,10 +135,10 @@ class Validate
      *
      * @return void
      */
-    public static function isInteger($var, $name)
+    public static function isInteger($var, $name): void
     {
         try {
-            (int)$var;
+            (int) $var;
         } catch (\Exception $e) {
             throw new InvalidArgumentTypeException(gettype(123), $name);
         }
@@ -154,12 +154,12 @@ class Validate
     public static function isNullOrEmptyString($var)
     {
         try {
-            (string)$var;
+            (string) $var;
         } catch (\Exception $e) {
             return false;
         }
 
-        return (!isset($var) || trim($var)==='');
+        return (!isset($var) || trim($var) === '');
     }
 
     /**
@@ -172,7 +172,7 @@ class Validate
      *
      * @return void
      */
-    public static function isTrue($isSatisfied, $failureMessage)
+    public static function isTrue($isSatisfied, $failureMessage): void
     {
         if (!$isSatisfied) {
             throw new \InvalidArgumentException($failureMessage);
@@ -188,7 +188,7 @@ class Validate
      *
      * @return void
      */
-    public static function isDate($date)
+    public static function isDate($date): void
     {
         if (gettype($date) != 'object' || !($date instanceof \DateTimeInterface)) {
             throw new InvalidArgumentTypeException('DateTimeInterface');
@@ -205,7 +205,7 @@ class Validate
      *
      * @return void
      */
-    public static function notNull($var, $name)
+    public static function notNull($var, $name): void
     {
         if (is_null($var)) {
             throw new \InvalidArgumentException(sprintf(Resources::NULL_MSG, $name));
@@ -255,9 +255,7 @@ class Validate
      */
     public static function getIsValidHostname()
     {
-        return function ($hostname) {
-            return Validate::isValidHostname($hostname);
-        };
+        return fn($hostname) => Validate::isValidHostname($hostname);
     }
 
     /**
@@ -294,9 +292,7 @@ class Validate
      */
     public static function getIsValidUri()
     {
-        return function ($uri) {
-            return Validate::isValidUri($uri);
-        };
+        return fn($uri) => Validate::isValidUri($uri);
     }
 
     /**
@@ -357,7 +353,7 @@ class Validate
         Validate::notNull($objectInstance, 'objectInstance');
         Validate::isObject($objectInstance, 'objectInstance');
 
-        $objectType = get_class($objectInstance);
+        $objectType = $objectInstance::class;
 
         if (is_a($objectInstance, $class)) {
             return true;

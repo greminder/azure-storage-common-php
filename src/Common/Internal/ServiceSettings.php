@@ -56,7 +56,7 @@ abstract class ServiceSettings
      *
      * @throws \RuntimeException
      */
-    protected static function noMatch($connectionString)
+    protected static function noMatch($connectionString): void
     {
         throw new \RuntimeException(
             sprintf(Resources::MISSING_CONNECTION_STRING_SETTINGS, $connectionString)
@@ -199,7 +199,7 @@ abstract class ServiceSettings
      */
     protected static function settingWithFunc($name, $predicate)
     {
-        $requirement                                = array();
+        $requirement                                = [];
         $requirement[Resources::SETTING_NAME]       = $name;
         $requirement[Resources::SETTING_CONSTRAINT] = $predicate;
 

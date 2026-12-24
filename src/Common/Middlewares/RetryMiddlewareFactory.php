@@ -44,14 +44,14 @@ class RetryMiddlewareFactory
 {
     //The interval will be increased linearly, the nth retry will have a
     //wait time equal to n * interval.
-    const LINEAR_INTERVAL_ACCUMULATION      = 'Linear';
+    public const LINEAR_INTERVAL_ACCUMULATION      = 'Linear';
     //The interval will be increased exponentially, the nth retry will have a
     //wait time equal to pow(2, n) * interval.
-    const EXPONENTIAL_INTERVAL_ACCUMULATION = 'Exponential';
+    public const EXPONENTIAL_INTERVAL_ACCUMULATION = 'Exponential';
     //This is for the general type of logic that handles retry.
-    const GENERAL_RETRY_TYPE                = 'General';
+    public const GENERAL_RETRY_TYPE                = 'General';
     //This is for the append blob retry only.
-    const APPEND_BLOB_RETRY_TYPE            = 'Append Blob Retry';
+    public const APPEND_BLOB_RETRY_TYPE            = 'Append Blob Retry';
 
     /**
      * Create the retry handler for the Guzzle client, according to the given
@@ -84,8 +84,8 @@ class RetryMiddlewareFactory
         //Validate the input parameters
         //type
         Validate::isTrue(
-            $type == self::GENERAL_RETRY_TYPE ||
-            $type == self::APPEND_BLOB_RETRY_TYPE,
+            $type == self::GENERAL_RETRY_TYPE
+            || $type == self::APPEND_BLOB_RETRY_TYPE,
             sprintf(
                 Resources::INVALID_PARAM_GENERAL,
                 'type'
@@ -109,8 +109,8 @@ class RetryMiddlewareFactory
         );
         //accumulationMethod
         Validate::isTrue(
-            $accumulationMethod == self::LINEAR_INTERVAL_ACCUMULATION ||
-            $accumulationMethod == self::EXPONENTIAL_INTERVAL_ACCUMULATION,
+            $accumulationMethod == self::LINEAR_INTERVAL_ACCUMULATION
+            || $accumulationMethod == self::EXPONENTIAL_INTERVAL_ACCUMULATION,
             sprintf(
                 Resources::INVALID_PARAM_GENERAL,
                 'accumulationMethod'
@@ -121,10 +121,10 @@ class RetryMiddlewareFactory
 
         //Get the interval calculator according to the type of the
         //accumulation method.
-        $intervalCalculator =
-            $accumulationMethod == self::LINEAR_INTERVAL_ACCUMULATION ?
-            static::createLinearDelayCalculator($interval) :
-            static::createExponentialDelayCalculator($interval);
+        $intervalCalculator
+            = $accumulationMethod == self::LINEAR_INTERVAL_ACCUMULATION
+            ? static::createLinearDelayCalculator($interval)
+            : static::createExponentialDelayCalculator($interval);
 
         //Get the retry decider according to the type of the retry and
         //the number of retries.
@@ -248,9 +248,7 @@ class RetryMiddlewareFactory
      */
     protected static function createLinearDelayCalculator($interval)
     {
-        return function ($retries) use ($interval) {
-            return $retries * $interval;
-        };
+        return fn($retries) => $retries * $interval;
     }
 
     /**
@@ -264,8 +262,6 @@ class RetryMiddlewareFactory
      */
     protected static function createExponentialDelayCalculator($interval)
     {
-        return function ($retries) use ($interval) {
-            return $interval * ((int)\pow(2, $retries));
-        };
+        return fn($retries) => $interval * ((int) 2 ** $retries);
     }
 }

@@ -57,7 +57,7 @@ trait TransactionalMD5Trait
      * @param boolean $useTransactionalMD5 whether enable transactional
      *                                     MD5 validation.
      */
-    public function setUseTransactionalMD5($useTransactionalMD5)
+    public function setUseTransactionalMD5($useTransactionalMD5): void
     {
         $this->useTransactionalMD5 = $useTransactionalMD5;
     }

@@ -54,9 +54,9 @@ class RestProxy
      *
      * @param Serialization\ISerializer $dataSerializer The data serializer.
      */
-    public function __construct(Serialization\ISerializer $dataSerializer = null)
+    public function __construct(?Serialization\ISerializer $dataSerializer = null)
     {
-        $this->middlewares    = array();
+        $this->middlewares    = [];
         $this->dataSerializer = $dataSerializer;
         //For logging the request and responses.
         // $this->middlewares[] = new HistoryMiddleware('.\\messages.log');
@@ -80,7 +80,7 @@ class RestProxy
      *
      * @return void
      */
-    public function pushMiddleware($middleware)
+    public function pushMiddleware($middleware): void
     {
         $this->middlewares[] = $middleware;
     }
@@ -96,7 +96,7 @@ class RestProxy
      *
      * @return void
      */
-    protected function addOptionalQueryParam(array &$queryParameters, $key, $value)
+    protected function addOptionalQueryParam(array &$queryParameters, $key, $value): void
     {
         Validate::isArray($queryParameters, 'queryParameters');
         Validate::canCastAsString($key, 'key');
@@ -118,7 +118,7 @@ class RestProxy
      *
      * @return void
      */
-    protected function addOptionalHeader(array &$headers, $key, $value)
+    protected function addOptionalHeader(array &$headers, $key, $value): void
     {
         Validate::isArray($headers, 'headers');
         Validate::canCastAsString($key, 'key');

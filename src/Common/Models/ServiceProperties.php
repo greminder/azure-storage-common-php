@@ -59,8 +59,8 @@ class ServiceProperties
     {
         $result = new ServiceProperties();
 
-        if (array_key_exists(Resources::XTAG_DEFAULT_SERVICE_VERSION, $parsedResponse) &&
-            $parsedResponse[Resources::XTAG_DEFAULT_SERVICE_VERSION] != null) {
+        if (array_key_exists(Resources::XTAG_DEFAULT_SERVICE_VERSION, $parsedResponse)
+            && $parsedResponse[Resources::XTAG_DEFAULT_SERVICE_VERSION] != null) {
             $result->setDefaultServiceVersion($parsedResponse[Resources::XTAG_DEFAULT_SERVICE_VERSION]);
         }
 
@@ -71,12 +71,12 @@ class ServiceProperties
         if (array_key_exists(Resources::XTAG_MINUTE_METRICS, $parsedResponse)) {
             $result->setMinuteMetrics(Metrics::create($parsedResponse[Resources::XTAG_MINUTE_METRICS]));
         }
-        if (array_key_exists(Resources::XTAG_CORS, $parsedResponse) &&
-            $parsedResponse[Resources::XTAG_CORS] != null) {
+        if (array_key_exists(Resources::XTAG_CORS, $parsedResponse)
+            && $parsedResponse[Resources::XTAG_CORS] != null) {
             //There could be multiple CORS rules, so need to extract them all.
-            $corses = array();
-            $corsArray =
-                $parsedResponse[Resources::XTAG_CORS][Resources::XTAG_CORS_RULE];
+            $corses = [];
+            $corsArray
+                = $parsedResponse[Resources::XTAG_CORS][Resources::XTAG_CORS_RULE];
             if (count(array_filter(array_keys($corsArray), 'is_string')) > 0) {
                 //single cors rule
                 $corses[] = CORS::create($corsArray);
@@ -89,7 +89,7 @@ class ServiceProperties
 
             $result->setCorses($corses);
         } else {
-            $result->setCorses(array());
+            $result->setCorses([]);
         }
 
         return $result;
@@ -112,7 +112,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setLogging(Logging $logging)
+    public function setLogging(Logging $logging): void
     {
         $this->logging = clone $logging;
     }
@@ -134,7 +134,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setHourMetrics(Metrics $hourMetrics)
+    public function setHourMetrics(Metrics $hourMetrics): void
     {
         $this->hourMetrics = clone $hourMetrics;
     }
@@ -156,7 +156,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setMinuteMetrics(Metrics $minuteMetrics)
+    public function setMinuteMetrics(Metrics $minuteMetrics): void
     {
         $this->minuteMetrics = clone $minuteMetrics;
     }
@@ -178,7 +178,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setCorses(array $corses)
+    public function setCorses(array $corses): void
     {
         $this->corses = $corses;
     }
@@ -200,7 +200,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setDefaultServiceVersion($defaultServiceVersion)
+    public function setDefaultServiceVersion($defaultServiceVersion): void
     {
         $this->defaultServiceVersion = $defaultServiceVersion;
     }
@@ -213,26 +213,26 @@ class ServiceProperties
      */
     public function toArray()
     {
-        $result = array();
+        $result = [];
 
         if (!empty($this->getLogging())) {
-            $result[Resources::XTAG_LOGGING] =
-                    $this->getLogging()->toArray();
+            $result[Resources::XTAG_LOGGING]
+                    = $this->getLogging()->toArray();
         }
 
         if (!empty($this->getHourMetrics())) {
-            $result[Resources::XTAG_HOUR_METRICS] =
-                    $this->getHourMetrics()->toArray();
+            $result[Resources::XTAG_HOUR_METRICS]
+                    = $this->getHourMetrics()->toArray();
         }
 
         if (!empty($this->getMinuteMetrics())) {
-            $result[Resources::XTAG_MINUTE_METRICS] =
-                    $this->getMinuteMetrics()->toArray();
+            $result[Resources::XTAG_MINUTE_METRICS]
+                    = $this->getMinuteMetrics()->toArray();
         }
 
         $corsesArray = $this->getCorsesArray();
         if (!empty($corsesArray)) {
-            $result[Resources::XTAG_CORS] =$corsesArray;
+            $result[Resources::XTAG_CORS] = $corsesArray;
         }
 
         if ($this->defaultServiceVersion != null) {
@@ -249,12 +249,12 @@ class ServiceProperties
      */
     private function getCorsesArray()
     {
-        $corsesArray = array();
+        $corsesArray = [];
         if (count($this->getCorses()) == 1) {
-            $corsesArray = array(
-                Resources::XTAG_CORS_RULE => $this->getCorses()[0]->toArray()
-            );
-        } elseif ($this->getCorses() != array()) {
+            $corsesArray = [
+                Resources::XTAG_CORS_RULE => $this->getCorses()[0]->toArray(),
+            ];
+        } elseif ($this->getCorses() != []) {
             foreach ($this->getCorses() as $cors) {
                 $corsesArray[] = [Resources::XTAG_CORS_RULE => $cors->toArray()];
             }
@@ -273,7 +273,7 @@ class ServiceProperties
      */
     public function toXml(XmlSerializer $xmlSerializer)
     {
-        $properties = array(XmlSerializer::ROOT_NAME => self::$xmlRootName);
+        $properties = [XmlSerializer::ROOT_NAME => self::$xmlRootName];
         return $xmlSerializer->serialize($this->toArray(), $properties);
     }
 }

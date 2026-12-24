@@ -109,13 +109,13 @@ class Utilities
         if (count($splitTokens) > 0 && $splitTokens[0] != '') {
             $schemaAccountToken = $splitTokens[0];
             $schemaAccountSplitTokens = explode('/', $schemaAccountToken);
-            if (count($schemaAccountSplitTokens) > 0 &&
-                $schemaAccountSplitTokens[0] != '') {
+            if (count($schemaAccountSplitTokens) > 0
+                && $schemaAccountSplitTokens[0] != '') {
                 $accountName = $schemaAccountSplitTokens[
                     count($schemaAccountSplitTokens) - 1
                 ];
-                $schemaAccountSplitTokens[count($schemaAccountSplitTokens) - 1] =
-                    $accountName . Resources::SECONDARY_STRING;
+                $schemaAccountSplitTokens[count($schemaAccountSplitTokens) - 1]
+                    = $accountName . Resources::SECONDARY_STRING;
 
                 $splitTokens[0] = implode('/', $schemaAccountSplitTokens);
                 $secondaryUri = implode('.', $splitTokens);
@@ -152,7 +152,7 @@ class Utilities
      *
      * @return void
      */
-    public static function addIfNotEmpty($key, $value, array &$array)
+    public static function addIfNotEmpty($key, $value, array &$array): void
     {
         if (!is_null($array)) {
             Validate::isArray($array, 'array');
@@ -221,16 +221,16 @@ class Utilities
     public static function getArray(array $var)
     {
         if (is_null($var) || empty($var)) {
-            return array();
+            return [];
         }
 
         foreach ($var as $value) {
             if ((gettype($value) == 'object')
-                && (get_class($value) == 'SimpleXMLElement')
+                && ($value::class == 'SimpleXMLElement')
             ) {
                 return (array) $var;
             } elseif (!is_array($value)) {
-                return array($var);
+                return [$var];
             }
         }
 
@@ -260,7 +260,7 @@ class Utilities
      *
      * @return array
      */
-    private static function _sxml2arr($sxml, array $arr = null)
+    private static function _sxml2arr($sxml, ?array $arr = null)
     {
         foreach ((array) $sxml as $key => $value) {
             if (is_object($value) || (is_array($value))) {
@@ -324,7 +324,7 @@ class Utilities
         \XMLWriter $xmlw,
         array $data,
         $defaultTag = null
-    ) {
+    ): void {
         foreach ($data as $key => $value) {
             if (strcmp($key, '@attributes') == 0) {
                 foreach ($value as $attributeName => $attributeValue) {
@@ -478,7 +478,7 @@ class Utilities
      */
     public static function orderArray(array $array, array $order)
     {
-        $ordered = array();
+        $ordered = [];
 
         foreach ($order as $key) {
             if (array_key_exists($key, $array)) {
@@ -553,19 +553,19 @@ class Utilities
 
         return sprintf(
             '%04x%04x-%04x-%04x-%02x%02x-%04x%04x%04x',
-            mt_rand(0, 65535),
-            mt_rand(0, 65535),          // 32 bits for "time_low"
-            mt_rand(0, 65535),          // 16 bits for "time_mid"
-            mt_rand(0, 4096) + 16384,   // 16 bits for "time_hi_and_version", with
-                                        // the most significant 4 bits being 0100
-                                        // to indicate randomly generated version
-            mt_rand(0, 64) + 128,       // 8 bits  for "clock_seq_hi", with
-                                        // the most significant 2 bits being 10,
-                                        // required by version 4 GUIDs.
-            mt_rand(0, 255),            // 8 bits  for "clock_seq_low"
-            mt_rand(0, 65535),          // 16 bits for "node 0" and "node 1"
-            mt_rand(0, 65535),          // 16 bits for "node 2" and "node 3"
-            mt_rand(0, 65535)           // 16 bits for "node 4" and "node 5"
+            random_int(0, 65535),
+            random_int(0, 65535),          // 32 bits for "time_low"
+            random_int(0, 65535),          // 16 bits for "time_mid"
+            random_int(0, 4096) + 16384,   // 16 bits for "time_hi_and_version", with
+            // the most significant 4 bits being 0100
+            // to indicate randomly generated version
+            random_int(0, 64) + 128,       // 8 bits  for "clock_seq_hi", with
+            // the most significant 2 bits being 10,
+            // required by version 4 GUIDs.
+            random_int(0, 255),            // 8 bits  for "clock_seq_low"
+            random_int(0, 65535),          // 16 bits for "node 0" and "node 1"
+            random_int(0, 65535),          // 16 bits for "node 2" and "node 3"
+            random_int(0, 65535)           // 16 bits for "node 4" and "node 5"
         );
 
         // @codingStandardsIgnoreEnd
@@ -582,7 +582,7 @@ class Utilities
      */
     public static function createInstanceList(array $parsed, $class)
     {
-        $list = array();
+        $list = [];
 
         foreach ($parsed as $value) {
             $list[] = $class::create($value);
@@ -723,7 +723,7 @@ class Utilities
      */
     public static function getMetadataArray(array $headers)
     {
-        $metadata = array();
+        $metadata = [];
         foreach ($headers as $key => $value) {
             $isMetadataHeader = Utilities::startsWith(
                 strtolower($key),
@@ -751,12 +751,12 @@ class Utilities
      *
      * @return void
      */
-    public static function validateMetadata(array $metadata = null)
+    public static function validateMetadata(?array $metadata = null): void
     {
         if (!is_null($metadata)) {
             Validate::isArray($metadata, 'metadata');
         } else {
-            $metadata = array();
+            $metadata = [];
         }
 
         foreach ($metadata as $key => $value) {
@@ -772,7 +772,7 @@ class Utilities
      *
      * @return void
      */
-    public static function appendToFile($path, $content)
+    public static function appendToFile($path, $content): void
     {
         $resource = @fopen($path, 'a+');
         if ($resource != null) {
@@ -837,7 +837,7 @@ class Utilities
         $uri = $request->getUri();
         $secondaryUri = $options[Resources::ROS_SECONDARY_URI];
         $isSecondary = false;
-        if (strpos((string)$uri, (string)$secondaryUri) !== false) {
+        if (str_contains((string) $uri, (string) $secondaryUri)) {
             $isSecondary = true;
         }
         return $isSecondary;
@@ -876,7 +876,7 @@ class Utilities
      */
     public static function isDouble($value)
     {
-        return is_numeric($value) && is_double($value + 0);
+        return is_numeric($value) && is_float($value + 0);
     }
 
     /**

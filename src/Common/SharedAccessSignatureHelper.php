@@ -137,19 +137,20 @@ class SharedAccessSignatureHelper
         $signedProtocol = $this->validateAndSanitizeSignedProtocol($signedProtocol);
 
         // construct an array with the parameters to generate the shared access signature at the account level
-        $parameters = array();
-        $parameters[] = $this->accountName;
-        $parameters[] = $signedPermissions;
-        $parameters[] = $signedService;
-        $parameters[] = $signedResourceType;
-        $parameters[] = $signedStart;
-        $parameters[] = $signedExpiry;
-        $parameters[] = $signedIP;
-        $parameters[] = $signedProtocol;
-        $parameters[] = $signedVersion;
+        $parameters = [
+            $this->accountName,
+            $signedPermissions,
+            $signedService,
+            $signedResourceType,
+            $signedStart,
+            $signedExpiry,
+            $signedIP,
+            $signedProtocol,
+            $signedVersion,
+        ];
 
         // implode the parameters into a string
-        $stringToSign = utf8_encode(implode("\n", $parameters) . "\n");
+        $stringToSign = mb_convert_encoding(implode("\n", $parameters) . "\n", 'UTF-8', 'ISO-8859-1');
 
         // decode the account key from base64
         $decodedAccountKey = base64_decode($this->accountKey);
@@ -166,8 +167,8 @@ class SharedAccessSignatureHelper
         $sas .= '&srt=' . $signedResourceType;
         $sas .= '&sp=' . $signedPermissions;
         $sas .= '&se=' . $signedExpiry;
-        $sas .= $signedStart === ''? '' : '&st=' . $signedStart;
-        $sas .= $signedIP === ''? '' : '&sip=' . $signedIP;
+        $sas .= $signedStart === '' ? '' : '&st=' . $signedStart;
+        $sas .= $signedIP === '' ? '' : '&sip=' . $signedIP;
         $sas .= '&spr=' . $signedProtocol;
         $sas .= '&sig=' . $sig;
 
@@ -278,7 +279,7 @@ class SharedAccessSignatureHelper
     {
         $result = '';
         foreach ($array as $value) {
-            if (strpos($input, $value) !== false) {
+            if (str_contains($input, $value)) {
                 //append the valid permission to result.
                 $result .= $value;
                 //remove all the character that represents the permission.
@@ -316,12 +317,12 @@ class SharedAccessSignatureHelper
         $service,
         $resource
     ) {
-        static $serviceMap = array(
+        static $serviceMap = [
             Resources::RESOURCE_TYPE_BLOB  => 'blob',
             Resources::RESOURCE_TYPE_FILE  => 'file',
             Resources::RESOURCE_TYPE_QUEUE => 'queue',
             Resources::RESOURCE_TYPE_TABLE => 'table',
-        );
+        ];
         $serviceName = $serviceMap[$service];
         if (Utilities::startsWith($resource, '/')) {
             $resource = substr($resource, 1);

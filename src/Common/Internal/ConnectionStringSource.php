@@ -39,19 +39,19 @@ class ConnectionStringSource
 {
     private static $_defaultSources;
     private static $_isInitialized;
-    const ENVIRONMENT_SOURCE = 'environment_source';
+    public const ENVIRONMENT_SOURCE = 'environment_source';
 
     /**
      * Initializes the default sources.
      *
      * @return void
      */
-    private static function _init()
+    private static function _init(): void
     {
         if (!self::$_isInitialized) {
-            self::$_defaultSources = array(
-                self::ENVIRONMENT_SOURCE => array(__CLASS__, 'environmentSource')
-            );
+            self::$_defaultSources = [
+                self::ENVIRONMENT_SOURCE => [__CLASS__, 'environmentSource'],
+            ];
             self::$_isInitialized  = true;
         }
     }

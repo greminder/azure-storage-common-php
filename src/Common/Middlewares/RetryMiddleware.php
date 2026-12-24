@@ -142,7 +142,7 @@ class RetryMiddleware extends MiddlewareBase
     private function retry(
         RequestInterface $request,
         array $options,
-        ResponseInterface $response = null
+        ?ResponseInterface $response = null
     ) {
         $options['delay'] = call_user_func(
             $this->intervalCalculator,
@@ -154,8 +154,8 @@ class RetryMiddleware extends MiddlewareBase
             $locationMode = $options[Resources::ROS_LOCATION_MODE];
             //If have RA-GRS enabled for the request, switch between
             //primary and secondary.
-            if ($locationMode == LocationMode::PRIMARY_THEN_SECONDARY ||
-                $locationMode == LocationMode::SECONDARY_THEN_PRIMARY) {
+            if ($locationMode == LocationMode::PRIMARY_THEN_SECONDARY
+                || $locationMode == LocationMode::SECONDARY_THEN_PRIMARY) {
                 $primaryUri = $options[Resources::ROS_PRIMARY_URI];
                 $secondaryUri = $options[Resources::ROS_SECONDARY_URI];
 
@@ -167,9 +167,9 @@ class RetryMiddleware extends MiddlewareBase
                 }
 
                 //substitute the uri.
-                if ((string)$request->getUri() == (string)$primaryUri) {
+                if ((string) $request->getUri() == (string) $primaryUri) {
                     $request = $request->withUri($secondaryUri);
-                } elseif ((string)$request->getUri() == (string)$secondaryUri) {
+                } elseif ((string) $request->getUri() == (string) $secondaryUri) {
                     $request = $request->withUri($primaryUri);
                 }
             }

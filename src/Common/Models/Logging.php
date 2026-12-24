@@ -84,7 +84,7 @@ class Logging
      *
      * @return void
      */
-    public function setRetentionPolicy(RetentionPolicy $policy)
+    public function setRetentionPolicy(RetentionPolicy $policy): void
     {
         $this->_retentionPolicy = $policy;
     }
@@ -106,7 +106,7 @@ class Logging
      *
      * @return void
      */
-    public function setWrite($write)
+    public function setWrite($write): void
     {
         $this->_write = $write;
     }
@@ -128,7 +128,7 @@ class Logging
      *
      * @return void
      */
-    public function setRead($read)
+    public function setRead($read): void
     {
         $this->_read = $read;
     }
@@ -150,7 +150,7 @@ class Logging
      *
      * @return void
      */
-    public function setDelete($delete)
+    public function setDelete($delete): void
     {
         $this->_delete = $delete;
     }
@@ -172,7 +172,7 @@ class Logging
      *
      * @return void
      */
-    public function setVersion($version)
+    public function setVersion($version): void
     {
         $this->_version = $version;
     }
@@ -185,14 +185,14 @@ class Logging
      */
     public function toArray()
     {
-        return array(
+        return [
             'Version'         => $this->_version,
             'Delete'          => Utilities::booleanToString($this->_delete),
             'Read'            => Utilities::booleanToString($this->_read),
             'Write'           => Utilities::booleanToString($this->_write),
             'RetentionPolicy' => !empty($this->_retentionPolicy)
                 ? $this->_retentionPolicy->toArray()
-                : null
-        );
+                : null,
+        ];
     }
 }

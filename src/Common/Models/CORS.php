@@ -153,18 +153,13 @@ class CORS
      */
     public function toArray()
     {
-        return array(
-            Resources::XTAG_ALLOWED_ORIGINS    =>
-                implode(',', $this->getAllowedOrigins()),
-            Resources::XTAG_ALLOWED_METHODS    =>
-                implode(',', $this->getAllowedMethods()),
-            Resources::XTAG_ALLOWED_HEADERS    =>
-                implode(',', $this->getAllowedHeaders()),
-            Resources::XTAG_EXPOSED_HEADERS    =>
-                implode(',', $this->getExposedHeaders()),
-            Resources::XTAG_MAX_AGE_IN_SECONDS =>
-                $this->getMaxedAgeInSeconds()
-        );
+        return [
+            Resources::XTAG_ALLOWED_ORIGINS    => implode(',', $this->getAllowedOrigins()),
+            Resources::XTAG_ALLOWED_METHODS    => implode(',', $this->getAllowedMethods()),
+            Resources::XTAG_ALLOWED_HEADERS    => implode(',', $this->getAllowedHeaders()),
+            Resources::XTAG_EXPOSED_HEADERS    => implode(',', $this->getExposedHeaders()),
+            Resources::XTAG_MAX_AGE_IN_SECONDS => $this->getMaxedAgeInSeconds(),
+        ];
     }
 
     /**
@@ -172,7 +167,7 @@ class CORS
      *
      * @param string[] $allowedOrigins the allowed origins to be set.
      */
-    public function setAllowedOrigins(array $allowedOrigins)
+    public function setAllowedOrigins(array $allowedOrigins): void
     {
         $this->allowedOrigins = $allowedOrigins;
     }
@@ -192,7 +187,7 @@ class CORS
      *
      * @param string[] $allowedMethods the allowed methods to be set.
      */
-    public function setAllowedMethods(array $allowedMethods)
+    public function setAllowedMethods(array $allowedMethods): void
     {
         $this->allowedMethods = $allowedMethods;
     }
@@ -212,7 +207,7 @@ class CORS
      *
      * @param string[] $allowedHeaders the allowed headers to be set.
      */
-    public function setAllowedHeaders(array $allowedHeaders)
+    public function setAllowedHeaders(array $allowedHeaders): void
     {
         $this->allowedHeaders = $allowedHeaders;
     }
@@ -232,7 +227,7 @@ class CORS
      *
      * @param string[] $exposedHeaders the exposed headers to be set.
      */
-    public function setExposedHeaders(array $exposedHeaders)
+    public function setExposedHeaders(array $exposedHeaders): void
     {
         $this->exposedHeaders = $exposedHeaders;
     }
@@ -252,7 +247,7 @@ class CORS
      *
      * @param int $maxAgeInSeconds the max age in seconds to be set.
      */
-    public function setMaxedAgeInSeconds($maxAgeInSeconds)
+    public function setMaxedAgeInSeconds($maxAgeInSeconds): void
     {
         $this->maxAgeInSeconds = $maxAgeInSeconds;
     }

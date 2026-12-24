@@ -72,7 +72,7 @@ class SharedKeyAuthScheme implements IAuthScheme
         $this->accountKey  = $accountKey;
         $this->accountName = $accountName;
 
-        $this->includedHeaders   = array();
+        $this->includedHeaders   = [];
         $this->includedHeaders[] = Resources::CONTENT_ENCODING;
         $this->includedHeaders[] = Resources::CONTENT_LANGUAGE;
         $this->includedHeaders[] = Resources::CONTENT_LENGTH;
@@ -112,7 +112,7 @@ class SharedKeyAuthScheme implements IAuthScheme
             $queryParams
         );
 
-        $stringToSign   = array();
+        $stringToSign   = [];
         $stringToSign[] = strtoupper($httpMethod);
 
         foreach ($this->includedHeaders as $header) {
@@ -172,8 +172,8 @@ class SharedKeyAuthScheme implements IAuthScheme
      */
     protected function computeCanonicalizedHeaders($headers)
     {
-        $canonicalizedHeaders = array();
-        $normalizedHeaders    = array();
+        $canonicalizedHeaders = [];
+        $normalizedHeaders    = [];
         $validPrefix          =  Resources::X_MS_HEADER_PREFIX;
 
         if (is_null($normalizedHeaders)) {
@@ -231,7 +231,7 @@ class SharedKeyAuthScheme implements IAuthScheme
         $canonicalizedResource = '/' . $this->accountName;
 
         // 2. Append the resource's encoded URI path, without any query parameters.
-        $canonicalizedResource .= parse_url($url, PHP_URL_PATH);
+        $canonicalizedResource .= parse_url((string) $url, PHP_URL_PATH);
 
         // 3. The query string should include the question mark and the comp
         //    parameter (for example, ?comp=metadata). No other parameters should
@@ -264,7 +264,7 @@ class SharedKeyAuthScheme implements IAuthScheme
         $canonicalizedResource = '/' . $this->accountName;
 
         // 2. Append the resource's encoded URI path, without any query parameters.
-        $canonicalizedResource .= parse_url($url, PHP_URL_PATH);
+        $canonicalizedResource .= parse_url((string) $url, PHP_URL_PATH);
 
         // 3. Retrieve all query parameters on the resource URI, including the comp
         //    parameter if it exists.

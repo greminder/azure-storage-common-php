@@ -41,7 +41,7 @@ use MicrosoftAzure\Storage\Common\Internal\Serialization\XmlSerializer;
  */
 abstract class ACLBase
 {
-    private $signedIdentifiers = array();
+    private $signedIdentifiers = [];
     private $resourceType = '';
 
     /**
@@ -62,7 +62,7 @@ abstract class ACLBase
      *
      * @return void
      */
-    abstract protected static function validateResourceType($resourceType);
+    abstract protected static function validateResourceType($resourceType): void;
 
     /**
      * Converts signed identifiers to array representation for XML serialization
@@ -73,7 +73,7 @@ abstract class ACLBase
      */
     public function toArray()
     {
-        $array = array();
+        $array = [];
 
         foreach ($this->getSignedIdentifiers() as $value) {
             $array[] = $value->toArray();
@@ -93,10 +93,10 @@ abstract class ACLBase
      */
     public function toXml(XmlSerializer $serializer)
     {
-        $properties = array(
+        $properties = [
             XmlSerializer::DEFAULT_TAG => Resources::XTAG_SIGNED_IDENTIFIER,
-            XmlSerializer::ROOT_NAME   => Resources::XTAG_SIGNED_IDENTIFIERS
-        );
+            XmlSerializer::ROOT_NAME   => Resources::XTAG_SIGNED_IDENTIFIERS,
+        ];
 
         return $serializer->serialize($this->toArray(), $properties);
     }
@@ -111,13 +111,13 @@ abstract class ACLBase
      *
      * @return void
      */
-    public function fromXmlArray(array $parsed = null)
+    public function fromXmlArray(?array $parsed = null): void
     {
-        $this->setSignedIdentifiers(array());
+        $this->setSignedIdentifiers([]);
 
         // Initialize signed identifiers.
-        if (!empty($parsed) &&
-                is_array($parsed[Resources::XTAG_SIGNED_IDENTIFIER])
+        if (!empty($parsed)
+                && is_array($parsed[Resources::XTAG_SIGNED_IDENTIFIER])
         ) {
             $entries = $parsed[Resources::XTAG_SIGNED_IDENTIFIER];
             $temp    = Utilities::getArray($entries);
@@ -158,7 +158,7 @@ abstract class ACLBase
      *
      * @return void
      */
-    protected function setResourceType($resourceType)
+    protected function setResourceType($resourceType): void
     {
         static::validateResourceType($resourceType);
         $this->resourceType = $resourceType;
@@ -188,7 +188,7 @@ abstract class ACLBase
         \DateTime $start,
         \DateTime $expiry,
         $permissions
-    ) {
+    ): void {
         Validate::canCastAsString($id, 'id');
         if ($start != null) {
             Validate::isDate($start);
@@ -248,7 +248,7 @@ abstract class ACLBase
         return $this->signedIdentifiers;
     }
 
-    public function setSignedIdentifiers(array $signedIdentifiers)
+    public function setSignedIdentifiers(array $signedIdentifiers): void
     {
         // There can be no more than 5 signed identifiers at the same time.
         Validate::isTrue(

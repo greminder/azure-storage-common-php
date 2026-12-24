@@ -60,7 +60,7 @@ class Range
      *
      * @return void
      */
-    public function setStart($start)
+    public function setStart($start): void
     {
         $this->start = $start;
     }
@@ -82,7 +82,7 @@ class Range
      *
      * @return void
      */
-    public function setEnd($end)
+    public function setEnd($end): void
     {
         $this->end = $end;
     }
@@ -118,7 +118,7 @@ class Range
      *
      * @return void
      */
-    public function setLength($value)
+    public function setLength($value): void
     {
         $this->end = $this->start + $value - 1;
     }

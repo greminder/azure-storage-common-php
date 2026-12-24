@@ -74,14 +74,14 @@ class StorageServiceSettings extends ServiceSettings
      * Valid setting keys
      * @internal
      */
-    protected static $validSettingKeys = array();
+    protected static $validSettingKeys = [];
 
     /**
      * Initializes static members of the class.
      *
      * @return void
      */
-    protected static function init()
+    protected static function init(): void
     {
         self::$useDevelopmentStorageSetting = self::setting(
             Resources::USE_DEVELOPMENT_STORAGE_NAME,
@@ -279,7 +279,7 @@ class StorageServiceSettings extends ServiceSettings
             Resources::SERVICE_URI_FORMAT,
             $scheme,
             $accountName,
-            $dnsPrefix.$dnsSuffix
+            $dnsPrefix . $dnsSuffix
         );
     }
 

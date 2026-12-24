@@ -46,19 +46,17 @@ class CloudConfigurationManager
     /**
      * Restrict users from creating instances from this class
      */
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Initializes the connection string source providers.
      *
      * @return void
      */
-    private static function _init()
+    private static function _init(): void
     {
         if (!self::$_isInitialized) {
-            self::$_sources = array();
+            self::$_sources = [];
 
             // Get list of default connection string sources.
             $default = ConnectionStringSource::getDefaultSources();
@@ -85,7 +83,7 @@ class CloudConfigurationManager
         $value = null;
 
         foreach (self::$_sources as $source) {
-            $value = call_user_func_array($source, array($key));
+            $value = call_user_func_array($source, [$key]);
 
             if (!empty($value)) {
                 break;
@@ -107,7 +105,7 @@ class CloudConfigurationManager
      *
      * @return void
      */
-    public static function registerSource($name, $provider = null, $prepend = false)
+    public static function registerSource($name, $provider = null, $prepend = false): void
     {
         Validate::canCastAsString($name, 'name');
         Validate::notNullOrEmpty($name, 'name');
@@ -122,7 +120,7 @@ class CloudConfigurationManager
 
         if ($prepend) {
             self::$_sources = array_merge(
-                array($name => $provider),
+                [$name => $provider],
                 self::$_sources
             );
         } else {

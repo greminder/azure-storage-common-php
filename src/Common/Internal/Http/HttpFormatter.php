@@ -1,4 +1,5 @@
 <?php
+
 /**
  * LICENSE: The MIT License (the "License")
  * you may not use this file except in compliance with the License.
@@ -45,7 +46,7 @@ class HttpFormatter
      */
     public static function formatHeaders(array $headers)
     {
-        $result = array();
+        $result = [];
         foreach ($headers as $key => $value) {
             if (is_array($value) && count($value) == 1) {
                 $result[strtolower($key)] = $value[0];

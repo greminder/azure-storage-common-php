@@ -86,7 +86,7 @@ class Metrics
      *
      * @return void
      */
-    public function setRetentionPolicy(RetentionPolicy $policy)
+    public function setRetentionPolicy(RetentionPolicy $policy): void
     {
         $this->_retentionPolicy = $policy;
     }
@@ -108,7 +108,7 @@ class Metrics
      *
      * @return void
      */
-    public function setIncludeAPIs($includeAPIs)
+    public function setIncludeAPIs($includeAPIs): void
     {
         $this->_includeAPIs = $includeAPIs;
     }
@@ -130,7 +130,7 @@ class Metrics
      *
      * @return void
      */
-    public function setEnabled($enabled)
+    public function setEnabled($enabled): void
     {
         $this->_enabled = $enabled;
     }
@@ -152,7 +152,7 @@ class Metrics
      *
      * @return void
      */
-    public function setVersion($version)
+    public function setVersion($version): void
     {
         $this->_version = $version;
     }
@@ -165,10 +165,10 @@ class Metrics
      */
     public function toArray()
     {
-        $array = array(
+        $array = [
             'Version' => $this->_version,
-            'Enabled' => Utilities::booleanToString($this->_enabled)
-        );
+            'Enabled' => Utilities::booleanToString($this->_enabled),
+        ];
         if ($this->_enabled) {
             $array['IncludeAPIs'] = Utilities::booleanToString($this->_includeAPIs);
         }
