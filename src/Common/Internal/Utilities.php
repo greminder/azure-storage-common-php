@@ -257,8 +257,8 @@ class Utilities
      * Converts a SimpleXML object to an Array recursively
      * ensuring all sub-elements are arrays as well.
      *
-     * @param string $sxml SimpleXML object
-     * @param array  $arr  Array into which to store results
+     * @param string     $sxml SimpleXML object
+     * @param array|null $arr  Array into which to store results
      *
      * @return array
      */
@@ -749,7 +749,7 @@ class Utilities
     /**
      * Validates the provided metadata array.
      *
-     * @param array $metadata The metadata array.
+     * @param array|null $metadata The metadata array.
      *
      * @return void
      */

@@ -49,7 +49,7 @@ class MiddlewareBase implements IMiddleware
      * http://docs.guzzlephp.org/en/latest/handlers-and-middleware.html#middleware
      * for more detailed information.
      *
-     * @param  callable  The handler function.
+     * @param callable $handler The handler function.
      *
      * @return callable  The function that accepts the next handler to invoke.
      */

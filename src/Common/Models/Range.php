@@ -45,7 +45,7 @@ class Range
      * @param integer $start the resource start value
      * @param integer $end   the resource end value
      *
-     * @return Range
+     * @return void
      */
     public function __construct($start, $end = null)
     {

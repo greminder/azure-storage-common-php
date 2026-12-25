@@ -133,9 +133,9 @@ class RetryMiddleware extends MiddlewareBase
     /**
      * This function does the real retry job.
      *
-     * @param  RequestInterface  $request  the request sent.
-     * @param  array             $options  the options that the request sent with.
-     * @param  ResponseInterface $response the response of the request
+     * @param  RequestInterface       $request  the request sent.
+     * @param  array                  $options  the options that the request sent with.
+     * @param  ResponseInterface|null $response the response of the request
      *
      * @return callable
      */

@@ -86,7 +86,7 @@ abstract class AccessPolicy
     /**
      * Sets start.
      *
-     * @param \DateTime $start value.
+     * @param \DateTime|null $start value.
      *
      * @return void
      */

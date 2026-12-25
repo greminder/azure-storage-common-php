@@ -44,7 +44,7 @@ class GetServicePropertiesResult
      * @internal
      * @param array $parsedResponse XML response parsed into array.
      *
-     * @return \MicrosoftAzure\Storage\Common\Models\GetServicePropertiesResult
+     * @return GetServicePropertiesResult
      */
     public static function create(array $parsedResponse)
     {
@@ -57,7 +57,7 @@ class GetServicePropertiesResult
     /**
      * Gets service properties object.
      *
-     * @return \MicrosoftAzure\Storage\Common\Models\ServiceProperties
+     * @return ServiceProperties
      */
     public function getValue()
     {

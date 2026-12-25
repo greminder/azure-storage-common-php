@@ -48,7 +48,7 @@ class GetServiceStatsResult
      * @internal
      * @param array $parsedResponse XML response parsed into array.
      *
-     * @return \MicrosoftAzure\Storage\Common\Models\GetServiceStatsResult
+     * @return GetServiceStatsResult
      */
     public static function create(array $parsedResponse)
     {

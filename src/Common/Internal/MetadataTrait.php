@@ -119,7 +119,7 @@ trait MetadataTrait
      *
      * @internal
      *
-     * @return GetShareMetadataResult
+     * @return static
      */
     public static function createMetadataResult(array $responseHeaders)
     {

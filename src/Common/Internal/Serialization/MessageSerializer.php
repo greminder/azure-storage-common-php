@@ -48,7 +48,7 @@ class MessageSerializer
      * getProtocolVersion()
      * (getUri() && getMethod()) || (getStatusCode() && getReasonPhrase())
      *
-     * @param object $message The message to be serialized.
+     * @param object $targetObject The object to be serialized.
      *
      * @return string
      */

@@ -24,21 +24,26 @@
 
 namespace MicrosoftAzure\Storage\Common\Internal;
 
+use Exception;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Promise\EachPromise;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Psr7;
+use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Response;
+use GuzzleHttp\Psr7\Uri;
+use InvalidArgumentException;
 use MicrosoftAzure\Storage\Common\Exceptions\ServiceException;
-use MicrosoftAzure\Storage\Common\Internal\RetryMiddlewareFactory;
-use MicrosoftAzure\Storage\Common\Internal\Serialization\XmlSerializer;
-use MicrosoftAzure\Storage\Common\Models\ServiceOptions;
 use MicrosoftAzure\Storage\Common\Internal\Http\HttpCallContext;
 use MicrosoftAzure\Storage\Common\Internal\Middlewares\MiddlewareBase;
-use MicrosoftAzure\Storage\Common\Middlewares\MiddlewareStack;
+use MicrosoftAzure\Storage\Common\Internal\Serialization\XmlSerializer;
 use MicrosoftAzure\Storage\Common\LocationMode;
-use GuzzleHttp\Promise\EachPromise;
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Uri;
-use GuzzleHttp\Client;
-use GuzzleHttp\Psr7;
+use MicrosoftAzure\Storage\Common\Middlewares\MiddlewareStack;
+use MicrosoftAzure\Storage\Common\Models\ServiceOptions;
 use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
+use function call_user_func;
 
 /**
  * Base class for all services rest proxies.
@@ -112,7 +117,7 @@ class ServiceRestProxy extends RestProxy
             $verify = $options['verify'];
         }
 
-        return (new \GuzzleHttp\Client(
+        return (new Client(
             array_merge(
                 $options,
                 [
@@ -200,7 +205,7 @@ class ServiceRestProxy extends RestProxy
      * @param  ServiceOptions $options     The service options for the concurrent
      *                                     requests.
      *
-     * @return \GuzzleHttp\Promise\Promise|\GuzzleHttp\Promise\PromiseInterface
+     * @return PromiseInterface
      */
     protected function sendConcurrentAsync(
         callable $generator,
@@ -221,14 +226,14 @@ class ServiceRestProxy extends RestProxy
 
         $requestOptions = $this->generateRequestOptions($options, $handler);
 
-        $promises = \call_user_func(
+        $promises = call_user_func(
             function () use (
                 $generator,
                 $handler,
                 $requestOptions
             ) {
                 while (is_callable($generator) && ($request = $generator())) {
-                    yield \call_user_func($handler, $request, $requestOptions);
+                    yield call_user_func($handler, $request, $requestOptions);
                 }
             }
         );
@@ -263,7 +268,7 @@ class ServiceRestProxy extends RestProxy
      * @param  string $path           URL path
      * @param  string $body           Request body
      *
-     * @return \GuzzleHttp\Psr7\Request
+     * @return Request
      */
     protected function createRequest(
         $method,
@@ -330,16 +335,17 @@ class ServiceRestProxy extends RestProxy
     /**
      * Create promise of sending HTTP request with the specified parameters.
      *
-     * @param  string         $method         HTTP method used in the request
-     * @param  array          $headers        HTTP headers.
-     * @param  array          $queryParams    URL query parameters.
-     * @param  array          $postParameters The HTTP POST parameters.
-     * @param  string         $path           URL path
-     * @param  array|int      $expected       Expected Status Codes.
-     * @param  string         $body           Request body
-     * @param  ServiceOptions $serviceOptions Service options
+     * @param string              $method         HTTP method used in the request
+     * @param array               $headers        HTTP headers.
+     * @param array               $queryParams    URL query parameters.
+     * @param array               $postParameters The HTTP POST parameters.
+     * @param string              $path           URL path
+     * @param int                 $expected       Expected Status Codes.
+     * @param string              $body           Request body
+     * @param ServiceOptions|null $serviceOptions Service options
      *
-     * @return \GuzzleHttp\Promise\PromiseInterface
+     * @return PromiseInterface
+     * @throws Exception
      */
     protected function sendAsync(
         $method,
@@ -385,7 +391,7 @@ class ServiceRestProxy extends RestProxy
             $requestOptions[Resources::ROS_DECODE_CONTENT] = false;
         }
 
-        $promise = \call_user_func($handler, $request, $requestOptions);
+        $promise = call_user_func($handler, $request, $requestOptions);
 
         return $promise->then(
             function ($response) use ($expected, $requestOptions) {
@@ -404,15 +410,15 @@ class ServiceRestProxy extends RestProxy
     }
 
     /**
-     * @param  string|\Exception $reason   Rejection reason.
-     * @param  array|int         $expected Expected Status Codes.
+     * @param  string|Exception $reason   Rejection reason.
+     * @param  array|int        $expected Expected Status Codes.
      *
      * @return ResponseInterface
      */
     protected function onRejected($reason, $expected)
     {
-        if (!($reason instanceof \Exception)) {
-            throw new \RuntimeException($reason);
+        if (!($reason instanceof Exception)) {
+            throw new RuntimeException($reason);
         }
         if (!($reason instanceof RequestException)) {
             throw $reason;
@@ -459,7 +465,7 @@ class ServiceRestProxy extends RestProxy
      * Sends the context.
      *
      * @param  HttpCallContext $context The context of the request.
-     * @return \GuzzleHttp\Psr7\Response
+     * @return Response
      */
     protected function sendContext(HttpCallContext $context)
     {
@@ -471,7 +477,7 @@ class ServiceRestProxy extends RestProxy
      *
      * @param  HttpCallContext $context The context of the request.
      *
-     * @return \GuzzleHttp\Promise\PromiseInterface
+     * @return PromiseInterface
      */
     protected function sendContextAsync(HttpCallContext $context)
     {
@@ -551,8 +557,8 @@ class ServiceRestProxy extends RestProxy
     /**
      * Adds metadata elements to headers array
      *
-     * @param array $headers  HTTP request headers
-     * @param array $metadata user specified metadata
+     * @param array      $headers  HTTP request headers
+     * @param array|null $metadata user specified metadata
      *
      * @return array
      */
@@ -569,7 +575,7 @@ class ServiceRestProxy extends RestProxy
     /**
      * Generates metadata headers by prefixing each element with 'x-ms-meta'.
      *
-     * @param array $metadata user defined metadata.
+     * @param array|null $metadata user defined metadata.
      *
      * @return array
      */
@@ -583,7 +589,7 @@ class ServiceRestProxy extends RestProxy
                 if (str_contains($value, "\r")
                     || str_contains($value, "\n")
                 ) {
-                    throw new \InvalidArgumentException(Resources::INVALID_META_MSG);
+                    throw new InvalidArgumentException(Resources::INVALID_META_MSG);
                 }
 
                 // Metadata name is case-presrved and case insensitive

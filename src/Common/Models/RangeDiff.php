@@ -66,7 +66,7 @@ class RangeDiff extends Range
      *
      * @param bool $isClearedPageRange
      *
-     * @return bool
+     * @return void
      */
     public function setIsClearedPageRange($isClearedPageRange)
     {

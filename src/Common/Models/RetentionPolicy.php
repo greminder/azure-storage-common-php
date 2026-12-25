@@ -44,7 +44,7 @@ class RetentionPolicy
     /**
      * Creates object from $parsedResponse.
      *
-     * @param array $parsedResponse XML response parsed into array.
+     * @param array|null $parsedResponse XML response parsed into array.
      *
      * @internal
      *

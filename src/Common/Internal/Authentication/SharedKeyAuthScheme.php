@@ -65,7 +65,7 @@ class SharedKeyAuthScheme implements IAuthScheme
      * @param string $accountName storage account name.
      * @param string $accountKey  storage account primary or secondary key.
      *
-     * @return SharedKeyAuthScheme
+     * @return void
      */
     public function __construct($accountName, $accountKey)
     {
@@ -293,11 +293,11 @@ class SharedKeyAuthScheme implements IAuthScheme
     /**
      * Adds authentication header to the request headers.
      *
-     * @param  \GuzzleHttp\Psr7\Request $request HTTP request object.
+     * @param Request $request HTTP request object.
      *
      * @abstract
      *
-     * @return \GuzzleHttp\Psr7\Request
+     * @return Request
      */
     public function signRequest(Request $request)
     {

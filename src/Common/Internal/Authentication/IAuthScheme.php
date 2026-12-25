@@ -42,11 +42,11 @@ interface IAuthScheme
     /**
      * Signs a request.
      *
-     * @param  \GuzzleHttp\Psr7\Request $request HTTP request object.
+     * @param Request $request HTTP request object.
      *
      * @abstract
      *
-     * @return \GuzzleHttp\Psr7\Request
+     * @return Request
      */
     public function signRequest(Request $request);
 }

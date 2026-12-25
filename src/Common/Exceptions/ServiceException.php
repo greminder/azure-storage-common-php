@@ -52,7 +52,7 @@ class ServiceException extends \LogicException
      *
      * @internal
      *
-     * @return ServiceException
+     * @return void
      */
     public function __construct(ResponseInterface $response)
     {

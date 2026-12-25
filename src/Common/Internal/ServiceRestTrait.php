@@ -25,6 +25,7 @@
 
 namespace MicrosoftAzure\Storage\Common\Internal;
 
+use GuzzleHttp\Promise\PromiseInterface;
 use MicrosoftAzure\Storage\Common\LocationMode;
 use MicrosoftAzure\Storage\Common\Models\ServiceOptions;
 use MicrosoftAzure\Storage\Common\Models\ServiceProperties;
@@ -49,9 +50,9 @@ trait ServiceRestTrait
     /**
      * Gets the properties of the service.
      *
-     * @param ServiceOptions $options The optional parameters.
+     * @param ServiceOptions|null $options The optional parameters.
      *
-     * @return \MicrosoftAzure\Storage\Common\Models\GetServicePropertiesResult
+     * @return GetServicePropertiesResult
      *
      * @see http://msdn.microsoft.com/en-us/library/windowsazure/hh452239.aspx
      */
@@ -64,9 +65,9 @@ trait ServiceRestTrait
     /**
      * Creates promise to get the properties of the service.
      *
-     * @param ServiceOptions $options The optional parameters.
+     * @param ServiceOptions|null $options The optional parameters.
      *
-     * @return \GuzzleHttp\Promise\PromiseInterface
+     * @return PromiseInterface
      *
      * @see http://msdn.microsoft.com/en-us/library/windowsazure/hh452239.aspx
      */
@@ -117,8 +118,8 @@ trait ServiceRestTrait
      * It's recommended to use getServiceProperties, alter the returned object and
      * then use setServiceProperties with this altered object.
      *
-     * @param ServiceProperties $serviceProperties The service properties.
-     * @param ServiceOptions    $options           The optional parameters.
+     * @param ServiceProperties   $serviceProperties The service properties.
+     * @param ServiceOptions|null $options           The optional parameters.
      *
      * @return void
      *
@@ -137,10 +138,10 @@ trait ServiceRestTrait
      * It's recommended to use getServiceProperties, alter the returned object and
      * then use setServiceProperties with this altered object.
      *
-     * @param ServiceProperties $serviceProperties The service properties.
-     * @param ServiceOptions    $options           The optional parameters.
+     * @param ServiceProperties   $serviceProperties The service properties.
+     * @param ServiceOptions|null $options           The optional parameters.
      *
-     * @return \GuzzleHttp\Promise\PromiseInterface
+     * @return PromiseInterface
      *
      * @see http://msdn.microsoft.com/en-us/library/windowsazure/hh452235.aspx
      */
@@ -213,7 +214,7 @@ trait ServiceRestTrait
      *
      * @param  ServiceOptions|null $options The options this operation sends with.
      *
-     * @return \GuzzleHttp\Promise\PromiseInterface
+     * @return PromiseInterface
      */
     public function getServiceStatsAsync(?ServiceOptions $options = null)
     {

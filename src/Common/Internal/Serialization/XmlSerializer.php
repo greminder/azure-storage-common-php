@@ -50,8 +50,8 @@ class XmlSerializer implements ISerializer
      * Converts a SimpleXML object to an Array recursively
      * ensuring all sub-elements are arrays as well.
      *
-     * @param string $sxml The SimpleXML object.
-     * @param array  $arr  The array into which to store results.
+     * @param string     $sxml The SimpleXML object.
+     * @param array|null $arr  The array into which to store results.
      *
      * @return array
      */
@@ -129,7 +129,7 @@ class XmlSerializer implements ISerializer
      * Serialize an object with specified root element name.
      *
      * @param object $targetObject The target object.
-     * @param string $rootName     The name of the root element.
+     * @param string $rootName The name of the root element.
      *
      * @return string
      */
@@ -186,8 +186,8 @@ class XmlSerializer implements ISerializer
      * Serializes given array. The array indices must be string to use them as
      * as element name.
      *
-     * @param array $array      The object to serialize represented in array.
-     * @param array $properties The used properties in the serialization process.
+     * @param array      $array      The object to serialize represented in array.
+     * @param array|null $properties The used properties in the serialization process.
      *
      * @return string
      */
