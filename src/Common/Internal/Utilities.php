@@ -25,7 +25,9 @@
 
 namespace MicrosoftAzure\Storage\Common\Internal;
 
+use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\StreamInterface;
+use XMLWriter;
 
 /**
  * Utilities for the project
@@ -152,7 +154,7 @@ class Utilities
      *
      * @return void
      */
-    public static function addIfNotEmpty($key, $value, array &$array): void
+    public static function addIfNotEmpty($key, $value, array &$array)
     {
         if (!is_null($array)) {
             Validate::isArray($array, 'array');
@@ -321,10 +323,10 @@ class Utilities
      * @return void
      */
     private static function _arr2xml(
-        \XMLWriter $xmlw,
+        XMLWriter $xmlw,
         array $data,
         $defaultTag = null
-    ): void {
+    ) {
         foreach ($data as $key => $value) {
             if (strcmp($key, '@attributes') == 0) {
                 foreach ($value as $attributeName => $attributeValue) {
@@ -751,7 +753,7 @@ class Utilities
      *
      * @return void
      */
-    public static function validateMetadata(?array $metadata = null): void
+    public static function validateMetadata(?array $metadata = null)
     {
         if (!is_null($metadata)) {
             Validate::isArray($metadata, 'metadata');
@@ -772,7 +774,7 @@ class Utilities
      *
      * @return void
      */
-    public static function appendToFile($path, $content): void
+    public static function appendToFile($path, $content)
     {
         $resource = @fopen($path, 'a+');
         if ($resource != null) {
@@ -823,15 +825,15 @@ class Utilities
      * Static function used to determine if the request is performed against
      * secondary endpoint.
      *
-     * @param  Psr\Http\Message\RequestInterface $request The request performed.
-     * @param  array                             $options The options of the
-     *                                                    request. Must contain
-     *                                                    Resources::ROS_SECONDARY_URI
+     * @param  RequestInterface $request The request performed.
+     * @param  array            $options The options of the
+     *                                   request. Must contain
+     *                                   Resources::ROS_SECONDARY_URI
      *
      * @return boolean
      */
     public static function requestSentToSecondary(
-        \Psr\Http\Message\RequestInterface $request,
+        RequestInterface $request,
         array $options
     ) {
         $uri = $request->getUri();

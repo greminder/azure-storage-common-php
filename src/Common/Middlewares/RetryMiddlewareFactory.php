@@ -188,8 +188,6 @@ class RetryMiddlewareFactory
                     $isSecondary
                 );
             }
-
-            return true;
         };
     }
 

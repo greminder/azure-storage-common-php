@@ -188,7 +188,7 @@ class ConnectionStringParser
      *
      * @return void
      */
-    private function _skipWhiteSpaces(): void
+    private function _skipWhiteSpaces()
     {
         while ($this->_pos < strlen($this->_value)
               &&  ctype_space($this->_value[$this->_pos])
@@ -319,7 +319,7 @@ class ConnectionStringParser
      *
      * @throws \RuntimeException
      */
-    private function _skipOperator($operatorChar): void
+    private function _skipOperator($operatorChar)
     {
         if ($this->_value[$this->_pos] != $operatorChar) {
             // Character was expected.

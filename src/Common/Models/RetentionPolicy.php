@@ -48,7 +48,7 @@ class RetentionPolicy
      *
      * @internal
      *
-     * @return MicrosoftAzure\Storage\Common\Models\RetentionPolicy
+     * @return RetentionPolicy
      */
     public static function create(?array $parsedResponse = null)
     {
@@ -78,7 +78,7 @@ class RetentionPolicy
      *
      * @return void
      */
-    public function setEnabled($enabled): void
+    public function setEnabled($enabled)
     {
         $this->_enabled = $enabled;
     }
@@ -100,7 +100,7 @@ class RetentionPolicy
      *
      * @return void
      */
-    public function setDays($days): void
+    public function setDays($days)
     {
         $this->_days = $days;
     }

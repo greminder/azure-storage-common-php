@@ -90,7 +90,7 @@ abstract class AccessPolicy
      *
      * @return void
      */
-    public function setStart(?\DateTime $start = null): void
+    public function setStart(?\DateTime $start = null)
     {
         if ($start != null) {
             Validate::isDate($start);
@@ -115,7 +115,7 @@ abstract class AccessPolicy
      *
      * @return void
      */
-    public function setExpiry($expiry): void
+    public function setExpiry($expiry)
     {
         Validate::isDate($expiry);
         $this->expiry = $expiry;
@@ -140,7 +140,7 @@ abstract class AccessPolicy
      *
      * @return void
      */
-    public function setPermission($permission): void
+    public function setPermission($permission)
     {
         $this->permission = $this->validatePermission($permission);
     }

@@ -70,7 +70,7 @@ class SignedIdentifier
      *
      * @return void
      */
-    public function setId($id): void
+    public function setId($id)
     {
         $this->id = $id;
     }
@@ -92,7 +92,7 @@ class SignedIdentifier
      *
      * @return void
      */
-    public function setAccessPolicy(?AccessPolicy $accessPolicy = null): void
+    public function setAccessPolicy(?AccessPolicy $accessPolicy = null)
     {
         $this->accessPolicy = $accessPolicy;
     }

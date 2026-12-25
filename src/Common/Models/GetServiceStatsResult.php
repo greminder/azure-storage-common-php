@@ -101,7 +101,7 @@ class GetServiceStatsResult
      *
      * @return void
      */
-    protected function setStatus($status): void
+    protected function setStatus($status)
     {
         $this->status = $status;
     }
@@ -111,7 +111,7 @@ class GetServiceStatsResult
      *
      * @return void
      */
-    protected function setLastSyncTime(\DateTime $lastSyncTime): void
+    protected function setLastSyncTime(\DateTime $lastSyncTime)
     {
         $this->lastSyncTime = $lastSyncTime;
     }

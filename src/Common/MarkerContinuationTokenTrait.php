@@ -47,12 +47,12 @@ trait MarkerContinuationTokenTrait
      * @param MarkerContinuationToken|null $continuationToken the continuation
      *                                                        token to be set.
      */
-    public function setContinuationToken(?MarkerContinuationToken $continuationToken = null): void
+    public function setContinuationToken(?MarkerContinuationToken $continuationToken = null)
     {
         $this->continuationToken = $continuationToken;
     }
 
-    public function setMarker($marker): void
+    public function setMarker($marker)
     {
         if ($this->continuationToken == null) {
             $this->continuationToken = new MarkerContinuationToken();

@@ -27,6 +27,7 @@ namespace MicrosoftAzure\Storage\Common\Internal\Serialization;
 use MicrosoftAzure\Storage\Common\Internal\Utilities;
 use MicrosoftAzure\Storage\Common\Internal\Resources;
 use MicrosoftAzure\Storage\Common\Internal\Validate;
+use XMLWriter;
 
 /**
  * Short description
@@ -77,7 +78,7 @@ class XmlSerializer implements ISerializer
      *
      * @return void
      */
-    private function arr2xml(\XMLWriter $xmlw, array $data, $defaultTag = null): void
+    private function arr2xml(XMLWriter $xmlw, array $data, $defaultTag = null)
     {
         foreach ($data as $key => $value) {
             if ($key === Resources::XTAG_ATTRIBUTES) {
@@ -136,7 +137,7 @@ class XmlSerializer implements ISerializer
     {
         Validate::notNull($targetObject, 'targetObject');
         Validate::canCastAsString($rootName, 'rootName');
-        $xmlWriter = new \XmlWriter();
+        $xmlWriter = new XMLWriter();
         $xmlWriter->openMemory();
         $xmlWriter->setIndent(true);
         $reflectionClass = new \ReflectionClass($targetObject);
@@ -207,7 +208,7 @@ class XmlSerializer implements ISerializer
             return false;
         }
 
-        $xmlw = new \XmlWriter();
+        $xmlw = new XMLWriter();
         $xmlw->openMemory();
         $xmlw->setIndent(true);
         $xmlw->startDocument($xmlVersion, $xmlEncoding, $standalone);

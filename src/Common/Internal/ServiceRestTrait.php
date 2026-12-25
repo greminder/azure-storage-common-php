@@ -127,7 +127,7 @@ trait ServiceRestTrait
     public function setServiceProperties(
         ServiceProperties $serviceProperties,
         ?ServiceOptions $options = null
-    ): void {
+    ) {
         $this->setServicePropertiesAsync($serviceProperties, $options)->wait();
     }
 

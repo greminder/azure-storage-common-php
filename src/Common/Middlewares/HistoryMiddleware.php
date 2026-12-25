@@ -85,7 +85,7 @@ class HistoryMiddleware extends MiddlewareBase
      *
      * @param array $entry the entry to be added.
      */
-    public function addHistory(array $entry): void
+    public function addHistory(array $entry)
     {
         if ($this->path !== '') {
             $this->appendNewEntryToPath($entry);
@@ -107,7 +107,7 @@ class HistoryMiddleware extends MiddlewareBase
      *
      * @return void
      */
-    public function clearHistory(): void
+    public function clearHistory()
     {
         $this->history = [];
         $this->count = 0;
@@ -172,7 +172,7 @@ class HistoryMiddleware extends MiddlewareBase
      *
      * @return void
      */
-    private function appendNewEntryToPath(array $entry): void
+    private function appendNewEntryToPath(array $entry)
     {
         $entryNoString = "Entry " . $this->count;
         $delimiter = str_pad(

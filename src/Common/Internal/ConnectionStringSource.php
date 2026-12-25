@@ -46,7 +46,7 @@ class ConnectionStringSource
      *
      * @return void
      */
-    private static function _init(): void
+    private static function _init()
     {
         if (!self::$_isInitialized) {
             self::$_defaultSources = [

@@ -235,14 +235,14 @@ class ServiceRestProxy extends RestProxy
 
         $eachPromise = new EachPromise($promises, [
             'concurrency' => $options->getNumberOfConcurrency(),
-            'fulfilled' => function ($response, $index) use ($statusCode): void {
+            'fulfilled' => function ($response, $index) use ($statusCode) {
                 //the promise is fulfilled, evaluate the response
                 self::throwIfError(
                     $response,
                     $statusCode
                 );
             },
-            'rejected' => function ($reason, $index): void {
+            'rejected' => function ($reason, $index) {
                 //Still rejected even if the retry logic has been applied.
                 //Throwing exception.
                 throw $reason;
@@ -497,7 +497,7 @@ class ServiceRestProxy extends RestProxy
      *
      * @throws ServiceException
      */
-    public static function throwIfError(ResponseInterface $response, $expected): void
+    public static function throwIfError(ResponseInterface $response, $expected)
     {
         $expectedStatusCodes = is_array($expected) ? $expected : [$expected];
 

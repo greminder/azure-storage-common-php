@@ -86,7 +86,7 @@ class Metrics
      *
      * @return void
      */
-    public function setRetentionPolicy(RetentionPolicy $policy): void
+    public function setRetentionPolicy(RetentionPolicy $policy)
     {
         $this->_retentionPolicy = $policy;
     }
@@ -108,7 +108,7 @@ class Metrics
      *
      * @return void
      */
-    public function setIncludeAPIs($includeAPIs): void
+    public function setIncludeAPIs($includeAPIs)
     {
         $this->_includeAPIs = $includeAPIs;
     }
@@ -130,7 +130,7 @@ class Metrics
      *
      * @return void
      */
-    public function setEnabled($enabled): void
+    public function setEnabled($enabled)
     {
         $this->_enabled = $enabled;
     }
@@ -152,7 +152,7 @@ class Metrics
      *
      * @return void
      */
-    public function setVersion($version): void
+    public function setVersion($version)
     {
         $this->_version = $version;
     }

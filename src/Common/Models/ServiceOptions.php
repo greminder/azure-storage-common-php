@@ -113,7 +113,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function pushMiddleware($middleware): void
+    public function pushMiddleware($middleware)
     {
         self::validateIsMiddleware($middleware);
         $this->middlewares[] = $middleware;
@@ -136,7 +136,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setMiddlewares(array $middlewares): void
+    public function setMiddlewares(array $middlewares)
     {
         foreach ($middlewares as $middleware) {
             self::validateIsMiddleware($middleware);
@@ -161,7 +161,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setMiddlewareStack(MiddlewareStack $middlewareStack): void
+    public function setMiddlewareStack(MiddlewareStack $middlewareStack)
     {
         $this->middlewareStack = $middlewareStack;
     }
@@ -183,7 +183,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setNumberOfConcurrency($numberOfConcurrency): void
+    public function setNumberOfConcurrency($numberOfConcurrency)
     {
         $this->numberOfConcurrency = $numberOfConcurrency;
     }
@@ -205,7 +205,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setIsStreaming($isStreaming): void
+    public function setIsStreaming($isStreaming)
     {
         $this->isStreaming = $isStreaming;
     }
@@ -227,7 +227,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setLocationMode($locationMode): void
+    public function setLocationMode($locationMode)
     {
         $this->locationMode = $locationMode;
     }
@@ -249,7 +249,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setDecodeContent($decodeContent): void
+    public function setDecodeContent($decodeContent)
     {
         $this->decodeContent = $decodeContent;
     }
@@ -271,7 +271,7 @@ class ServiceOptions
      *
      * @return void
      */
-    public function setTimeout($timeout): void
+    public function setTimeout($timeout)
     {
         $this->timeout = $timeout;
     }
@@ -293,11 +293,11 @@ class ServiceOptions
     /**
      * Validate if the given middleware is of callable or IMiddleware.
      *
-     * @param  void $middleware the middleware to be validated.
+     * @param mixed $middleware the middleware to be validated.
      *
      * @return void
      */
-    private static function validateIsMiddleware($middleware): void
+    private static function validateIsMiddleware($middleware)
     {
         if (!(is_callable($middleware) || $middleware instanceof IMiddleware)) {
             Validate::isTrue(

@@ -81,7 +81,7 @@ class StorageServiceSettings extends ServiceSettings
      *
      * @return void
      */
-    protected static function init(): void
+    protected static function init()
     {
         self::$useDevelopmentStorageSetting = self::setting(
             Resources::USE_DEVELOPMENT_STORAGE_NAME,

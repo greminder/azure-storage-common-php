@@ -25,7 +25,7 @@
 
 namespace MicrosoftAzure\Storage\Common\Internal;
 
-use MicrosoftAzure\Storage\Common\Internal\IMiddleware;
+use MicrosoftAzure\Storage\Common\Middlewares\IMiddleware;
 
 /**
  * Base class for all REST proxies.
@@ -52,7 +52,7 @@ class RestProxy
     /**
      * Initializes new RestProxy object.
      *
-     * @param Serialization\ISerializer $dataSerializer The data serializer.
+     * @param Serialization\ISerializer|null $dataSerializer The data serializer.
      */
     public function __construct(?Serialization\ISerializer $dataSerializer = null)
     {
@@ -80,7 +80,7 @@ class RestProxy
      *
      * @return void
      */
-    public function pushMiddleware($middleware): void
+    public function pushMiddleware($middleware)
     {
         $this->middlewares[] = $middleware;
     }
@@ -96,7 +96,7 @@ class RestProxy
      *
      * @return void
      */
-    protected function addOptionalQueryParam(array &$queryParameters, $key, $value): void
+    protected function addOptionalQueryParam(array &$queryParameters, $key, $value)
     {
         Validate::isArray($queryParameters, 'queryParameters');
         Validate::canCastAsString($key, 'key');
@@ -118,7 +118,7 @@ class RestProxy
      *
      * @return void
      */
-    protected function addOptionalHeader(array &$headers, $key, $value): void
+    protected function addOptionalHeader(array &$headers, $key, $value)
     {
         Validate::isArray($headers, 'headers');
         Validate::canCastAsString($key, 'key');

@@ -56,7 +56,7 @@ abstract class ServiceSettings
      *
      * @throws \RuntimeException
      */
-    protected static function noMatch($connectionString): void
+    protected static function noMatch($connectionString)
     {
         throw new \RuntimeException(
             sprintf(Resources::MISSING_CONNECTION_STRING_SETTINGS, $connectionString)
@@ -246,9 +246,6 @@ abstract class ServiceSettings
                     implode("\n", $validValues)
                 )
             );
-
-            // $settingValue is missing in valid values set, fail.
-            return false;
         };
 
         return self::settingWithFunc($name, $predicate);

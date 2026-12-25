@@ -46,7 +46,7 @@ class MiddlewareStack
      *
      * @return void
      */
-    public function push($middleware): void
+    public function push($middleware)
     {
         array_unshift($this->middlewares, $middleware);
     }

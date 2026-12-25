@@ -49,7 +49,7 @@ class Validate
      *
      * @return void
      */
-    public static function isArray($var, $name): void
+    public static function isArray($var, $name)
     {
         if (!is_array($var)) {
             throw new InvalidArgumentTypeException(gettype([]), $name);
@@ -66,7 +66,7 @@ class Validate
      *
      * @return void
      */
-    public static function canCastAsString($var, $name): void
+    public static function canCastAsString($var, $name)
     {
         try {
             (string) $var;
@@ -84,7 +84,7 @@ class Validate
      *
      * @return void
      */
-    public static function isBoolean($var): void
+    public static function isBoolean($var)
     {
         (bool) $var;
     }
@@ -99,7 +99,7 @@ class Validate
      *
      * @return void
      */
-    public static function notNullOrEmpty($var, $name): void
+    public static function notNullOrEmpty($var, $name)
     {
         if (is_null($var) || (empty($var) && $var != '0')) {
             throw new \InvalidArgumentException(
@@ -118,7 +118,7 @@ class Validate
      *
      * @return void
      */
-    public static function isDouble($var, $name): void
+    public static function isDouble($var, $name)
     {
         if (!is_numeric($var)) {
             throw new InvalidArgumentTypeException('double', $name);
@@ -135,7 +135,7 @@ class Validate
      *
      * @return void
      */
-    public static function isInteger($var, $name): void
+    public static function isInteger($var, $name)
     {
         try {
             (int) $var;
@@ -172,7 +172,7 @@ class Validate
      *
      * @return void
      */
-    public static function isTrue($isSatisfied, $failureMessage): void
+    public static function isTrue($isSatisfied, $failureMessage)
     {
         if (!$isSatisfied) {
             throw new \InvalidArgumentException($failureMessage);
@@ -188,7 +188,7 @@ class Validate
      *
      * @return void
      */
-    public static function isDate($date): void
+    public static function isDate($date)
     {
         if (gettype($date) != 'object' || !($date instanceof \DateTimeInterface)) {
             throw new InvalidArgumentTypeException('DateTimeInterface');
@@ -205,7 +205,7 @@ class Validate
      *
      * @return void
      */
-    public static function notNull($var, $name): void
+    public static function notNull($var, $name)
     {
         if (is_null($var)) {
             throw new \InvalidArgumentException(sprintf(Resources::NULL_MSG, $name));

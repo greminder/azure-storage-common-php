@@ -51,7 +51,7 @@ class Logger
      *
      * @return void
      */
-    public static function log($var, $tip = Resources::EMPTY_STRING): void
+    public static function log($var, $tip = Resources::EMPTY_STRING)
     {
         if (!empty($tip)) {
             error_log($tip . "\n", 3, self::$_filePath);
@@ -70,7 +70,7 @@ class Logger
      * @param string $filePath The log file path.
      * @return void
      */
-    public static function setLogFile($filePath): void
+    public static function setLogFile($filePath)
     {
         self::$_filePath = $filePath;
     }

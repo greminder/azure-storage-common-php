@@ -85,7 +85,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setMethod($method): void
+    public function setMethod($method)
     {
         Validate::canCastAsString($method, 'method');
 
@@ -111,7 +111,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setHeaders(array $headers): void
+    public function setHeaders(array $headers)
     {
         $this->_headers = [];
         foreach ($headers as $key => $value) {
@@ -138,7 +138,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setQueryParameters(array $queryParams): void
+    public function setQueryParameters(array $queryParams)
     {
         $this->_queryParams = [];
         foreach ($queryParams as $key => $value) {
@@ -163,7 +163,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setUri($uri): void
+    public function setUri($uri)
     {
         Validate::canCastAsString($uri, 'uri');
 
@@ -187,7 +187,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setPath($path): void
+    public function setPath($path)
     {
         Validate::canCastAsString($path, 'path');
 
@@ -211,7 +211,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setStatusCodes(array $statusCodes): void
+    public function setStatusCodes(array $statusCodes)
     {
         $this->_statusCodes = [];
         foreach ($statusCodes as $value) {
@@ -236,7 +236,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setBody($body): void
+    public function setBody($body)
     {
         Validate::canCastAsString($body, 'body');
 
@@ -251,7 +251,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function addHeader($name, $value): void
+    public function addHeader($name, $value)
     {
         Validate::canCastAsString($name, 'name');
         Validate::canCastAsString($value, 'value');
@@ -269,7 +269,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function addOptionalHeader($name, $value): void
+    public function addOptionalHeader($name, $value)
     {
         Validate::canCastAsString($name, 'name');
         Validate::canCastAsString($value, 'value');
@@ -286,7 +286,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function removeHeader($name): void
+    public function removeHeader($name)
     {
         Validate::canCastAsString($name, 'name');
         Validate::notNullOrEmpty($name, 'name');
@@ -302,7 +302,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function addQueryParameter($name, $value): void
+    public function addQueryParameter($name, $value)
     {
         Validate::canCastAsString($name, 'name');
         Validate::canCastAsString($value, 'value');
@@ -327,7 +327,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setPostParameters(array $postParameters): void
+    public function setPostParameters(array $postParameters)
     {
         Validate::isArray($postParameters, 'postParameters');
         $this->_postParameters = $postParameters;
@@ -343,7 +343,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function addOptionalQueryParameter($name, $value): void
+    public function addOptionalQueryParameter($name, $value)
     {
         Validate::canCastAsString($name, 'name');
         Validate::canCastAsString($value, 'value');
@@ -360,7 +360,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function addStatusCode($statusCode): void
+    public function addStatusCode($statusCode)
     {
         Validate::isInteger($statusCode, 'statusCode');
 
@@ -399,7 +399,7 @@ class HttpCallContext
      *
      * @return void
      */
-    public function setServiceOptions(ServiceOptions $serviceOptions): void
+    public function setServiceOptions(ServiceOptions $serviceOptions)
     {
         $this->_serviceOptions = $serviceOptions;
     }

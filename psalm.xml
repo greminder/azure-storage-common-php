@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<psalm
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+    phpVersion="8.5"
+    errorLevel="7"
+    noCache="true"
+    ensureOverrideAttribute="false"
+    allowStringToStandInForClass="true"
+    findUnusedPsalmSuppress="true"
+>
+    <projectFiles>
+        <directory name="src" />
+        <ignoreFiles allowMissingFiles="true">
+            <directory name="vendor" />
+        </ignoreFiles>
+    </projectFiles>
+    <issueHandlers>
+        <PossiblyUnusedMethod errorLevel="info" />
+        <PossiblyUnusedParam errorLevel="info" />
+        <PossiblyUnusedProperty errorLevel="info" />
+        <TaintedCallable errorLevel="info" />
+        <UnusedClosureParam errorLevel="info" />
+        <UnusedClass errorLevel="info" />
+        <UnusedMethod errorLevel="info" />
+        <UnusedParam errorLevel="info" />
+        <UnusedProperty errorLevel="info" />
+        <UnusedVariable errorLevel="info" />
+    </issueHandlers>
+</psalm>

@@ -69,7 +69,7 @@ class Logging
     /**
      * Gets the retention policy
      *
-     * @return MicrosoftAzure\Storage\Common\Models\RetentionPolicy
+     * @return RetentionPolicy
      *
      */
     public function getRetentionPolicy()
@@ -84,7 +84,7 @@ class Logging
      *
      * @return void
      */
-    public function setRetentionPolicy(RetentionPolicy $policy): void
+    public function setRetentionPolicy(RetentionPolicy $policy)
     {
         $this->_retentionPolicy = $policy;
     }
@@ -106,7 +106,7 @@ class Logging
      *
      * @return void
      */
-    public function setWrite($write): void
+    public function setWrite($write)
     {
         $this->_write = $write;
     }
@@ -128,7 +128,7 @@ class Logging
      *
      * @return void
      */
-    public function setRead($read): void
+    public function setRead($read)
     {
         $this->_read = $read;
     }
@@ -150,7 +150,7 @@ class Logging
      *
      * @return void
      */
-    public function setDelete($delete): void
+    public function setDelete($delete)
     {
         $this->_delete = $delete;
     }
@@ -172,7 +172,7 @@ class Logging
      *
      * @return void
      */
-    public function setVersion($version): void
+    public function setVersion($version)
     {
         $this->_version = $version;
     }

@@ -62,7 +62,7 @@ abstract class ACLBase
      *
      * @return void
      */
-    abstract protected static function validateResourceType($resourceType): void;
+    abstract protected static function validateResourceType($resourceType);
 
     /**
      * Converts signed identifiers to array representation for XML serialization
@@ -85,7 +85,7 @@ abstract class ACLBase
     /**
      * Converts this signed identifiers to XML representation.
      *
-     * @param  XmlSerializer $xmlSerializer The XML serializer.
+     * @param  XmlSerializer $serializer The XML serializer.
      *
      * @internal
      *
@@ -111,7 +111,7 @@ abstract class ACLBase
      *
      * @return void
      */
-    public function fromXmlArray(?array $parsed = null): void
+    public function fromXmlArray(?array $parsed = null)
     {
         $this->setSignedIdentifiers([]);
 
@@ -158,7 +158,7 @@ abstract class ACLBase
      *
      * @return void
      */
-    protected function setResourceType($resourceType): void
+    protected function setResourceType($resourceType)
     {
         static::validateResourceType($resourceType);
         $this->resourceType = $resourceType;
@@ -188,7 +188,7 @@ abstract class ACLBase
         \DateTime $start,
         \DateTime $expiry,
         $permissions
-    ): void {
+    ) {
         Validate::canCastAsString($id, 'id');
         if ($start != null) {
             Validate::isDate($start);
@@ -248,7 +248,7 @@ abstract class ACLBase
         return $this->signedIdentifiers;
     }
 
-    public function setSignedIdentifiers(array $signedIdentifiers): void
+    public function setSignedIdentifiers(array $signedIdentifiers)
     {
         // There can be no more than 5 signed identifiers at the same time.
         Validate::isTrue(

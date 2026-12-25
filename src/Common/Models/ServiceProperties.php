@@ -112,7 +112,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setLogging(Logging $logging): void
+    public function setLogging(Logging $logging)
     {
         $this->logging = clone $logging;
     }
@@ -130,11 +130,11 @@ class ServiceProperties
     /**
      * Sets hour metrics element.
      *
-     * @param Metrics $metrics new element.
+     * @param Metrics $hourMetrics new element
      *
      * @return void
      */
-    public function setHourMetrics(Metrics $hourMetrics): void
+    public function setHourMetrics(Metrics $hourMetrics)
     {
         $this->hourMetrics = clone $hourMetrics;
     }
@@ -152,11 +152,11 @@ class ServiceProperties
     /**
      * Sets minute metrics element.
      *
-     * @param Metrics $metrics new element.
+     * @param Metrics $minuteMetrics new element
      *
      * @return void
      */
-    public function setMinuteMetrics(Metrics $minuteMetrics): void
+    public function setMinuteMetrics(Metrics $minuteMetrics)
     {
         $this->minuteMetrics = clone $minuteMetrics;
     }
@@ -178,7 +178,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setCorses(array $corses): void
+    public function setCorses(array $corses)
     {
         $this->corses = $corses;
     }
@@ -200,7 +200,7 @@ class ServiceProperties
      *
      * @return void
      */
-    public function setDefaultServiceVersion($defaultServiceVersion): void
+    public function setDefaultServiceVersion($defaultServiceVersion)
     {
         $this->defaultServiceVersion = $defaultServiceVersion;
     }

@@ -53,7 +53,7 @@ class CloudConfigurationManager
      *
      * @return void
      */
-    private static function _init(): void
+    private static function _init()
     {
         if (!self::$_isInitialized) {
             self::$_sources = [];
@@ -105,7 +105,7 @@ class CloudConfigurationManager
      *
      * @return void
      */
-    public static function registerSource($name, $provider = null, $prepend = false): void
+    public static function registerSource($name, $provider = null, $prepend = false)
     {
         Validate::canCastAsString($name, 'name');
         Validate::notNullOrEmpty($name, 'name');

@@ -53,7 +53,7 @@ class ContinuationToken
      *
      * @param string $location the location to be set.
      */
-    public function setLocation($location): void
+    public function setLocation($location)
     {
         Validate::canCastAsString($location, 'location');
         Validate::isTrue(
